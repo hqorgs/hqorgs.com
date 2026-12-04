@@ -14,60 +14,52 @@ import type { ImagesConfig } from '@stacksjs/types'
  * source icon.
  */
 export default {
-  // Cards and screenshots draw real glyphs rather than relying on a system
-  // font stack, so a face has to be a file the project ships or depends on.
-  // Point at a `.ttf`; OpenType/CFF and WOFF2 are different outline formats
-  // and will not load.
-  //
-  // fonts: {
-  //   title: '@expo-google-fonts/inter/Inter_700Bold.ttf',
-  //   body: '@expo-google-fonts/inter/Inter_400Regular.ttf',
-  // },
+  // Cards draw real glyphs, so the face is a file the project depends on.
+  // Geist, the same family the site sets its type in.
+  fonts: {
+    title: '@expo-google-fonts/geist/700Bold/Geist_700Bold.ttf',
+    body: '@expo-google-fonts/geist/400Regular/Geist_400Regular.ttf',
+  },
 
-  // Shared palette. Positions are fractions of the canvas, so one definition
-  // renders correctly at every size the generators produce.
-  //
-  // background: {
-  //   color: '#0b0b0f',
-  //   gradient: { angle: 165, stops: [
-  //     { offset: 0, color: '#0b0b0f' },
-  //     { offset: 1, color: '#14141c' },
-  //   ] },
-  //   glows: [{ x: 0.84, y: 0.08, radius: 0.6, color: '#6366f138' }],
-  // },
-  // color: '#f5f5f7',
-  // accent: '#6366f1',
+  // The site's dark paper and ink (public/assets/styles/site.css).
+  background: {
+    color: '#0c0d10',
+  },
+  color: '#f6f5f1',
+  accent: '#a3a5ac',
+
+  // Printed on the cards and used as the web manifest's name.
+  brand: 'HQ Orgs',
 
   social: {
-    enabled: false,
+    enabled: true,
     outputDir: 'public/social',
     publicPath: '/social',
-    // The `og` preset is the primary card and keeps the bare filename. The
-    // others exist because some consumers reserve a taller slot than 1.91:1
-    // and letterbox a wide card into it.
     presets: ['og', 'square', 'portrait'],
-    // pages: [
-    //   { path: '/', title: 'Your headline here.', subtitle: 'One supporting line.' },
-    // ],
+    pages: [
+      {
+        path: '/',
+        title: 'One headquarters for everything you ship.',
+        subtitle: 'Five open source tools for errors, logs, uptime, analytics and audience.',
+      },
+    ],
   },
 
   appStore: {
     enabled: false,
     outputDir: 'resources/app-store/screenshots',
     displays: ['APP_IPHONE_67', 'APP_IPAD_PRO_3GEN_129', 'APP_DESKTOP'],
-    // Each slide is one claim about the product. `capture` is a raw screenshot
-    // of the app — no frame, no caption; the framing happens for you.
-    // slides: [
-    //   { capture: 'dist/captures/home.png', headline: 'What it does.', subheadline: 'Why that matters.' },
-    // ],
   },
 
+  // resources/icon.png is the org mark, full bleed. Only the favicons are
+  // used: this app has no native build.
   appIcons: {
-    enabled: false,
-    // source: 'resources/icon.png',
+    enabled: true,
+    source: 'resources/icon.png',
     outputDir: 'resources/app-icons',
-    platforms: ['ios', 'macos'],
-    favicon: false,
+    platforms: [],
+    favicon: true,
     faviconDir: 'public',
+    manifest: { themeColor: '#0c0d10', backgroundColor: '#0c0d10' },
   },
 } satisfies ImagesConfig

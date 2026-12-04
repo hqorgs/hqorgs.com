@@ -3,7 +3,8 @@ import type { CloudConfig as TsCloudConfig } from '@stacksjs/ts-cloud'
 import { env } from '@stacksjs/env'
 
 const APP_SLUG = 'hqorgs'
-const APP_DOMAIN = env.APP_DOMAIN || undefined
+const APP_DOMAIN = env.APP_DOMAIN || 'hqorgs.com'
+const DATA_DIR = `/var/lib/${APP_SLUG}`
 
 /**
  * Safe application cloud defaults.
@@ -21,16 +22,12 @@ export const tsCloud: TsCloudConfig = {
 
   stateDir: 'storage/cloud',
 
-  // Deploy to Hetzner Cloud, or set `provider: 'ssh'` to deploy to a Linux box
-  // you already own over SSH (a Raspberry Pi, a NUC, an old laptop):
-  //
-  //   cloud: { provider: 'ssh' },
-  //   ssh: { profile: 'raspberry-pi', hosts: [{ host: 'pi-stacks.local', user: 'pi' }] },
-  //
-  // See `buddy server:flash`, `server:first-boot`, `server:doctor` and
-  // `server:setup` for getting a fresh board to that point.
+  // A tenant on the shared stacks box, not a server of its own. It owns only
+  // what `project.slug` names: /etc/rpx/sites.d/hqorgs.json, its certificate
+  // units and /var/www/hqorgs-*.
   cloud: {
     provider: 'hetzner',
+    attachTo: 'stacks',
   },
 
   mode: 'server',
@@ -49,6 +46,14 @@ export const tsCloud: TsCloudConfig = {
   },
 
   infrastructure: {
+    // hqorgs.com is registered at Porkbun, which also hosts its zone. The
+    // deploy writes the apex and www records there from the sites below, with
+    // PORKBUN_API_KEY and PORKBUN_SECRET_KEY from the environment.
+    dns: {
+      provider: 'porkbun',
+      domain: 'hqorgs.com',
+    },
+
     compute: {
       instances: 1,
       size: 'small',
@@ -60,39 +65,72 @@ export const tsCloud: TsCloudConfig = {
       webServer: 'rpx',
       proxy: {
         engine: 'rpx',
+        // This tenant's own certificates, not the box's fallback.
         onDemandTls: true,
       },
     },
   },
 
   sites: {
+    /**
+     * The stx site. The database and the migration differ's snapshot live
+     * outside the atomic release directories, so a deploy never swaps them
+     * out from under the service or re-proposes finished migrations.
+     */
     main: {
       root: '.',
       path: '/',
       domain: APP_DOMAIN,
       start: 'bun node_modules/@stacksjs/buddy/dist/serve-entry.js',
-      port: 3000,
+      // Picked from a live `ss -lntp` on the box: nothing held 3560 to 3569.
+      port: 3560,
       preStart: [
         'bun install --frozen-lockfile',
+        `mkdir -p ${DATA_DIR}/db-snapshot`,
         'bun node_modules/@stacksjs/buddy/dist/cli.js migrate',
       ],
       env: {
+        HOST: '127.0.0.1',
         APP_ENV: 'production',
         NODE_ENV: 'production',
-        PORT_API: '3008',
-        API_URL: 'http://127.0.0.1:3008',
+        APP_NAME: 'HQ Orgs',
+        APP_URL: APP_DOMAIN,
+        APP_KEY: env.APP_KEY || '',
+        PORT_API: '3568',
+        API_URL: 'http://127.0.0.1:3568',
+        // A marketing site: no sign-in pages, dashboard or storefront.
+        STACKS_DEFAULT_ROUTES: 'none',
+        DB_CONNECTION: 'sqlite',
+        DB_DATABASE: `${DATA_DIR}/stacks.sqlite`,
+        DB_DATABASE_PATH: `${DATA_DIR}/stacks.sqlite`,
+        DB_SNAPSHOT_PATH: `${DATA_DIR}/db-snapshot`,
       },
     },
 
+    // People type it. A redirect, so one host stays canonical.
+    wwwMain: {
+      domain: `www.${APP_DOMAIN}`,
+      redirect: `https://${APP_DOMAIN}`,
+    },
+
+    // The API. No `domain`, so the gateway never routes to it; it is reached
+    // only through the site's same-origin proxy.
     api: {
       root: '.',
       start: 'bun node_modules/@stacksjs/actions/dist/serve/api.js',
-      port: 3008,
+      port: 3568,
       preStart: ['bun install --frozen-lockfile'],
       env: {
         HOST: '127.0.0.1',
         APP_ENV: 'production',
         NODE_ENV: 'production',
+        APP_NAME: 'HQ Orgs',
+        APP_URL: APP_DOMAIN,
+        APP_KEY: env.APP_KEY || '',
+        STACKS_DEFAULT_ROUTES: 'none',
+        DB_CONNECTION: 'sqlite',
+        DB_DATABASE: `${DATA_DIR}/stacks.sqlite`,
+        DB_DATABASE_PATH: `${DATA_DIR}/stacks.sqlite`,
       },
     },
   },

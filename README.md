@@ -1,6 +1,41 @@
-# Hqorgs
+<p align="center">
+  <a href="https://hqorgs.com"><img src="./public/images/logos/hqorgs-mark.svg" alt="HQ Orgs" width="88" height="88"></a>
+</p>
 
-A [Stacks](https://stacksjs.com) application.
+# hqorgs.com
+
+The website for [HQ Orgs](https://hqorgs.com): one page that introduces the five
+products in the [hqorgs](https://github.com/hqorgs) organization, BugHQ, LogHQ,
+StatusHQ, AnalyticsHQ and CommsHQ. A [Stacks](https://stacksjs.com) application.
+
+## How the site is put together
+
+- `resources/data/site.ts`: every product's name, address, description and
+  color, written once. The page, the footer and the JSON-LD all read it.
+- `resources/views/index.stx`: the page. `resources/components` holds the
+  navigation and footer, `resources/views/layouts/default.stx` the document.
+- `public/assets/styles/site.css`: the whole design, as tokens that follow the
+  operating system's light or dark setting.
+- `public/images/products`: a screenshot of each product's live home page.
+- `resources/brand`: the organization mark as a full-bleed SVG and a 1024px
+  PNG, for avatars. `resources/icon.png` is the source `./buddy generate:images`
+  builds the favicons from; `config/images.ts` describes the share cards.
+
+## Deploying
+
+A green push to `main` deploys: `CI` runs, then `Deploy` runs
+`./buddy deploy --prod --yes`. `config/cloud.ts` describes the target, a tenant
+on the shared Stacks server, and the DNS zone at Porkbun, so the deploy also
+writes the `hqorgs.com` and `www` records and issues their certificates.
+
+The workflow needs these repository secrets:
+
+| Secret | What it is |
+|---|---|
+| `DOTENV_PRIVATE_KEY_PRODUCTION` | Decrypts the committed `.env.production` (from `.env.keys`) |
+| `DEPLOY_SSH_KEY` | A private key the server trusts |
+| `HCLOUD_TOKEN` | Resolves the server through the Hetzner API |
+| `PORKBUN_API_KEY`, `PORKBUN_SECRET_KEY` | Write the DNS records |
 
 ## Getting started
 

@@ -1,41 +1,140 @@
 @extends('default')
 @section('content')
 <script server>
-/**
- * The starter page `buddy new` gives every app, at `/`.
- *
- * The document around it is `layouts/default.stx`, its <head> is
- * `resources/partials/head.stx`, and each row of the list is the `NextStep`
- * component from `resources/components`. Replace this file with your own
- * homepage and keep the three beside it.
- */
-import { config } from '@stacksjs/config'
+import { principles, products, site, stacksEnv, structuredData } from '../data/site'
 
-const appName = config.app.name || 'My App'
+const jsonLd = structuredData()
 
-const nextSteps = [
-  { icon: 'i-hugeicons-file-edit', title: 'Edit this page', path: 'resources/views/index.stx' },
-  { icon: 'i-hugeicons-layout-01', title: 'Shape the document', path: 'resources/views/layouts/default.stx' },
-  { icon: 'i-hugeicons-database-01', title: 'Define a model', path: 'app/Models' },
-  { icon: 'i-hugeicons-route-01', title: 'Add an API route', path: 'routes/api.ts' },
-  { icon: 'i-hugeicons-settings-02', title: 'Configure the app', path: 'config/app.ts' },
-]
+// The hero fans three home pages; the last one listed sits on top.
+const fanned = [products[4], products[2], products[0]]
+
+// One line per key, joined here: a loop inside <pre> would print its own
+// indentation and line breaks into the sample. The keys are constants from
+// the data module, so there is nothing to escape.
+const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).join('\n')
 </script>
-<div class="flex flex-col justify-center mx-auto px-6 py-16 max-w-2xl min-h-screen">
-  <p class="font-medium text-neutral-500 text-sm dark:text-neutral-400">Your app is running</p>
-  <h1 class="mt-2 font-semibold text-4xl tracking-tight">{{ appName }}</h1>
-  <p class="mt-4 text-neutral-600 dark:text-neutral-300">
-    Start with <code class="px-1.5 py-0.5 text-sm bg-neutral-200 dark:bg-neutral-800 rounded">./buddy dev</code>, then make it yours.
-  </p>
 
-  <ul class="mt-10 border-neutral-200 border-t dark:border-neutral-800">
-    @foreach(nextSteps as step)
-      <NextStep :icon="step.icon" :title="step.title" :path="step.path" />
-    @endforeach
-  </ul>
+<section class="hero">
+  <div class="hero-grid wrap">
+    <div>
+      <h1>One headquarters for everything you ship.</h1>
+      <p class="lede">Five open source tools for errors, logs, uptime, analytics and audience. Use one, or all five.</p>
+      <div class="actions">
+        <a class="button" href="#products">
+          Meet the products
+          <span class="i-hugeicons-arrow-down-01 icon" aria-hidden="true"></span>
+        </a>
+        <a class="button quiet" href="{{ site.github }}">Browse the source</a>
+      </div>
+    </div>
 
-  <p class="mt-10 text-neutral-500 text-sm dark:text-neutral-400">
-    <a class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100" href="https://stacksjs.com/docs">Read the Stacks docs</a>
-  </p>
-</div>
+    <div class="fan" aria-hidden="true">
+      @foreach(fanned as product)
+        <figure>
+          <img src="/images/products/{{ product.slug }}.jpg" alt="" width="1440" height="900" fetchpriority="high">
+        </figure>
+      @endforeach
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The products</p>
+      <h2>Five tools. No bundle.</h2>
+      <p>Each product does one job and has its own site, its own repository and its own account.</p>
+    </div>
+
+    <div class="products">
+      @foreach(products as product)
+        <article class="product" style="--brand: {{ product.color }}">
+          <div class="product-body">
+            <div class="product-top">
+              <span class="tile"><span class="{{ product.icon }}" aria-hidden="true"></span></span>
+              <div>
+                <h3>{{ product.name }}</h3>
+                <p class="category">{{ product.category }}</p>
+              </div>
+            </div>
+            <p class="headline">{{ product.headline }}</p>
+            <p class="description">{{ product.description }}</p>
+            <p class="product-links">
+              <a class="primary" href="{{ product.url }}">
+                {{ product.host }}
+                <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
+              </a>
+              <a class="source" href="{{ product.repo }}">Source</a>
+            </p>
+          </div>
+          <figure class="shot">
+            <img src="/images/products/{{ product.slug }}.jpg" alt="{{ product.shot }}" width="1440" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      @endforeach
+    </div>
+  </div>
+</section>
+
+<section class="section" id="principles">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What all five have in common.</h2>
+    </div>
+
+    <ul class="principles">
+      @foreach(principles as principle)
+        <li>
+          <h3>
+            <span class="icon {{ principle.icon }}" aria-hidden="true"></span>
+            {{ principle.title }}
+          </h3>
+          <p>{{ principle.body }}</p>
+        </li>
+      @endforeach
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="stacks">
+  <div class="stacks-grid wrap">
+    <div>
+      <h2>Already wired into Stacks.</h2>
+      <p>All five are Stacks apps, and a new Stacks app is scaffolded with the keys for four of them. Fill one in to connect the app.</p>
+      <a class="button quiet" href="https://stacksjs.com">
+        About Stacks
+        <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div class="code">
+      <div class="code-bar">.env</div>
+<pre><code><span class="comment"># Written by buddy new. Fill in the ones you use.</span>
+{!! envLines !!}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pick one. Start there.</h2>
+    </div>
+
+    <ul class="directory">
+      @foreach(products as product)
+        <li>
+          <a href="{{ product.url }}" style="--brand: {{ product.color }}">
+            <span class="name">{{ product.name }}</span>
+            <span class="category">{{ product.category }}</span>
+            <span class="host">
+              {{ product.host }}
+              <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
+            </span>
+          </a>
+        </li>
+      @endforeach
+    </ul>
+  </div>
+</section>
 @endsection

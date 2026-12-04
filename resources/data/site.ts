@@ -1,0 +1,167 @@
+/**
+ * Everything the site says about itself and about the five products.
+ *
+ * One module, so a product's name, address and description are written once
+ * and the nav, the product grid, the closing list, the footer and the JSON-LD
+ * all read the same line. Each description is the product's own claim about
+ * itself, taken from its site and README in December 2026; nothing here is a
+ * number or a promise the product does not make.
+ */
+
+export const site = {
+  name: 'HQ Orgs',
+  host: 'hqorgs.com',
+  url: 'https://hqorgs.com',
+  github: 'https://github.com/hqorgs',
+  title: 'HQ Orgs - Open source tools for running software in production',
+  description: 'Five open source tools for errors, logs, uptime, analytics and audience. Each one stands alone, is MIT licensed, and runs on a server you own.',
+}
+
+export interface Product {
+  /** Lowercase handle: the repository name and the image file name. */
+  slug: string
+  name: string
+  /** The job it does, in two or three words. */
+  category: string
+  /** The product's own headline. */
+  headline: string
+  description: string
+  host: string
+  url: string
+  repo: string
+  /** The product's brand color, used for its tile and its card's tint. */
+  color: string
+  icon: string
+  /** Screenshot alt text: what is on screen, not what the product is. */
+  shot: string
+}
+
+export const products: Product[] = [
+  {
+    slug: 'bughq',
+    name: 'BugHQ',
+    category: 'Error tracking',
+    headline: 'Error tracking for people who ship.',
+    description: 'Captures production errors from browsers, servers, mobile and desktop apps, folds duplicates into one issue, and shows who it affects.',
+    host: 'bughq.org',
+    url: 'https://bughq.org',
+    repo: 'https://github.com/hqorgs/bughq',
+    color: '#e11d48',
+    icon: 'i-hugeicons-bug-01',
+    shot: 'The BugHQ home page, with a code sample that initializes the SDK',
+  },
+  {
+    slug: 'loghq',
+    name: 'LogHQ',
+    category: 'Log management',
+    headline: 'Log management for people who ship.',
+    description: 'Ship structured logs from anything that can make an HTTP request, then search, filter and correlate them by trace and request.',
+    host: 'loghq.org',
+    url: 'https://loghq.org',
+    repo: 'https://github.com/hqorgs/loghq',
+    color: '#047857',
+    icon: 'i-hugeicons-file-search',
+    shot: 'The LogHQ home page',
+  },
+  {
+    slug: 'statushq',
+    name: 'StatusHQ',
+    category: 'Uptime and status pages',
+    headline: 'An open status page and uptime monitor.',
+    description: 'Checks HTTP, TLS certificates, DNS records, domain expiry, heartbeats and ports, and publishes the result on a status page.',
+    host: 'statushq.org',
+    url: 'https://statushq.org',
+    repo: 'https://github.com/hqorgs/statushq',
+    color: '#2563eb',
+    icon: 'i-hugeicons-activity-01',
+    shot: 'The StatusHQ home page',
+  },
+  {
+    slug: 'analyticshq',
+    name: 'AnalyticsHQ',
+    category: 'Web analytics',
+    headline: 'Privacy-first web analytics.',
+    description: 'Visitors, pages, sources and custom events from one small script, stored in Postgres you control.',
+    host: 'analyticshq.org',
+    url: 'https://analyticshq.org',
+    repo: 'https://github.com/hqorgs/analyticshq',
+    color: '#059669',
+    icon: 'i-hugeicons-analytics-01',
+    shot: 'The AnalyticsHQ home page',
+  },
+  {
+    slug: 'commshq',
+    name: 'CommsHQ',
+    category: 'Audience and campaigns',
+    headline: 'Grow an audience worth knowing.',
+    description: 'Email and SMS campaigns, automation journeys, publishing and commerce signals in one workspace for creators.',
+    host: 'commshq.org',
+    url: 'https://commshq.org',
+    repo: 'https://github.com/hqorgs/commshq',
+    color: '#c73e2c',
+    icon: 'i-hugeicons-megaphone-01',
+    shot: 'The CommsHQ home page, with a photograph of a mailer, a notebook and a phone',
+  },
+]
+
+export interface Principle {
+  icon: string
+  title: string
+  body: string
+}
+
+export const principles: Principle[] = [
+  {
+    icon: 'i-hugeicons-puzzle',
+    title: 'Separate by design',
+    body: 'Every product has its own accounts, keys and plans. Nothing asks you to adopt the other four.',
+  },
+  {
+    icon: 'i-hugeicons-server-stack-01',
+    title: 'Yours to host',
+    body: 'Each repository deploys to a server you own, with your data in a database you control.',
+  },
+  {
+    icon: 'i-hugeicons-source-code',
+    title: 'Open source, MIT',
+    body: 'All five are MIT licensed. Read the code, change it, and send the fix back.',
+  },
+]
+
+/**
+ * The keys a new Stacks app is scaffolded with, exactly as `buddy new` writes
+ * them into `.env`. Shown on the page as a code sample, so it is data.
+ */
+export const stacksEnv: { key: string, product: string }[] = [
+  { key: 'BUGHQ_KEY', product: 'BugHQ' },
+  { key: 'LOGHQ_KEY', product: 'LogHQ' },
+  { key: 'ANALYTICSHQ_SITE_ID', product: 'AnalyticsHQ' },
+  { key: 'STATUSHQ_KEY', product: 'StatusHQ' },
+]
+
+/** Organization and product markup for search engines, as one JSON-LD graph. */
+export function structuredData(): string {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${site.url}/#org`,
+        'name': site.name,
+        'url': site.url,
+        'logo': `${site.url}/images/logos/hqorgs-mark.svg`,
+        'sameAs': [site.github],
+      },
+      ...products.map(product => ({
+        '@type': 'SoftwareApplication',
+        'name': product.name,
+        'applicationCategory': 'DeveloperApplication',
+        'operatingSystem': 'Web',
+        'description': product.description,
+        'url': product.url,
+        'license': 'https://opensource.org/license/mit',
+        'publisher': { '@id': `${site.url}/#org` },
+      })),
+    ],
+  })
+}

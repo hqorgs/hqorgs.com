@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'bun:test'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
+
+const root = join(import.meta.dir, '../..')
+
+describe('site data', () => {
+  it('lists each product once, under the hqorgs organization', () => {
+    expect(new Set(products.map(product => product.slug)).size).toBe(products.length)
+
+    for (const product of products) {
+      expect(product.url).toBe(`https://${product.host}`)
+      expect(product.repo).toBe(`${site.github}/${product.slug}`)
+      expect(product.color).toMatch(/^#[0-9a-f]{6}$/)
+      expect(product.icon).toMatch(/^i-hugeicons-/)
+    }
+  })
+
+  it('has a screenshot on disk for every product', () => {
+    for (const product of products)
+      expect(existsSync(join(root, 'public/images/products', `${product.slug}.jpg`))).toBe(true)
+  })
+
+  it('names only keys that buddy new writes into a new app', () => {
+    const example = readFileSync(join(root, '.env.example'), 'utf8')
+
+    for (const line of stacksEnv)
+      expect(example).toContain(`${line.key}=`)
+  })
+
+  it('emits structured data that parses and covers every product', () => {
+    const graph = JSON.parse(structuredData())['@graph']
+
+    expect(graph).toHaveLength(products.length + 1)
+    expect(graph[0]['@type']).toBe('Organization')
+  })
+})
+
+describe('copy', () => {
+  // The dash characters are built from code points so this file passes its
+  // own check.
+  const dashes = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`)
+
+  it('uses no em or en dashes in the data module', () => {
+    const strings = [
+      site.title,
+      site.description,
+      ...products.flatMap(product => [product.category, product.headline, product.description, product.shot]),
+      ...principles.flatMap(principle => [principle.title, principle.body]),
+    ]
+
+    for (const text of strings)
+      expect(text).not.toMatch(dashes)
+  })
+
+  it('uses no em or en dashes in any template', () => {
+    const templates = (dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true }).flatMap(entry =>
+      entry.isDirectory() ? templates(join(dir, entry.name)) : entry.name.endsWith('.stx') ? [join(dir, entry.name)] : [])
+
+    for (const file of templates('resources/views').concat(templates('resources/components'), templates('resources/partials')))
+      expect(readFileSync(join(root, file), 'utf8')).not.toMatch(dashes)
+  })
+})

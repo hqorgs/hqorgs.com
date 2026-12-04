@@ -1,0 +1,19 @@
+{{-- The footer of every page. The product links come from the same list the
+  page renders, so a sixth product appears here without an edit. --}}
+<script server>
+import { products, site } from '../data/site'
+
+const year = new Date().getFullYear()
+</script>
+
+<footer class="footer">
+  <div class="footer-row wrap">
+    <span>&copy; {{ year }} {{ site.name }}. MIT licensed.</span>
+    <nav aria-label="Products and source">
+      @foreach(products as product)
+        <a href="{{ product.url }}">{{ product.name }}</a>
+      @endforeach
+      <a href="{{ site.github }}">GitHub</a>
+    </nav>
+  </div>
+</footer>

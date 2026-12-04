@@ -78,6 +78,7 @@
   },
   "devDependencies": {
     "@actions/expressions": "0.3.61",
+    "@expo-google-fonts/geist": "^0.4.2",
     "@stacksjs/components": "0.2.983",
     "better-dx": "^0.2.42",
     "bun-plugin-stx": "0.2.983"

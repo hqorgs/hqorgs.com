@@ -1,37 +1,52 @@
 {{-- The head every page shares, included by layouts/default.stx.
 
-  Everything that names the site comes from the app's own config: the title
-  from APP_NAME and the canonical URL from APP_URL (via config/app.ts), so a
-  deploy of an untouched app describes itself rather than anyone else.
-
   A page names itself by declaring `pageTitle`, `pageDescription` or
-  `canonicalPath` in its own server script. A page that declares none of
-  them describes the site. --}}
+  `canonicalPath` in its own server script, and may hand over a `jsonLd`
+  string. A page that declares none of them describes the site. --}}
 <script server>
-import { config } from '@stacksjs/config'
+import { site } from '../data/site'
 
-interface InheritedContext {
-  pageTitle?: string
-  pageDescription?: string
-  canonicalPath?: string
-}
+declare const pageTitle: string | undefined
+declare const pageDescription: string | undefined
+declare const canonicalPath: string | undefined
+declare const jsonLd: string | undefined
 
-const appName = config.app.name || 'My App'
-
-// APP_URL is often a bare host (`my-app.localhost`), which is not a valid
-// canonical href on its own.
-const rawUrl = String(config.app.url || '').replace(/\/+$/, '')
-const siteUrl = rawUrl && !/^https?:\/\//.test(rawUrl) ? `https://${rawUrl}` : rawUrl
-
-const headTitle = typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} - ${appName}` : appName
-const headDescription = typeof pageDescription !== 'undefined' && pageDescription ? pageDescription : `${appName} is up and running.`
+const headTitle = typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} - ${site.name}` : site.title
+const headDescription = typeof pageDescription !== 'undefined' && pageDescription ? pageDescription : site.description
 const headPath = typeof canonicalPath !== 'undefined' && canonicalPath ? canonicalPath : '/'
-const canonicalUrl = siteUrl ? `${siteUrl}${headPath}` : ''
+const canonicalUrl = `${site.url}${headPath}`
+const shareImage = `${site.url}/social/og.jpg`
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ headTitle }}</title>
 <meta name="description" content="{{ headDescription }}">
-@if(canonicalUrl)
-  <link rel="canonical" href="{{ canonicalUrl }}">
+<link rel="canonical" href="{{ canonicalUrl }}">
+
+{{-- The page follows the operating system through CSS alone. --}}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ headTitle }}">
+<meta property="og:description" content="{{ headDescription }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:image" content="{{ shareImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+{{-- Served from this origin: no third-party request on the critical path. --}}
+<link rel="preload" href="/assets/fonts/geist/geist-latin.9b6f5ff45b27.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles/site.css">
+
+@if (typeof jsonLd !== 'undefined' && jsonLd)
+  <script type="application/ld+json">{!! jsonLd !!}</script>
 @endif
