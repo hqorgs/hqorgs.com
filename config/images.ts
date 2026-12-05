@@ -40,7 +40,7 @@ export default {
       {
         path: '/',
         title: 'One headquarters for everything you ship.',
-        subtitle: 'Five open source tools for errors, logs, uptime, analytics and audience.',
+        subtitle: 'Six open source tools for errors, logs, uptime, analytics, audience and support.',
       },
     ],
   },

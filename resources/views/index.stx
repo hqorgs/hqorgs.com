@@ -18,7 +18,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="hero-grid wrap">
     <div>
       <h1>One headquarters for everything you ship.</h1>
-      <p class="lede">Five open source tools for errors, logs, uptime, analytics and audience. Use one, or all five.</p>
+      <p class="lede">Six open source tools for errors, logs, uptime, analytics, audience and support. Use one, or all six.</p>
       <div class="actions">
         <a class="button" href="#products">
           Meet the products
@@ -42,7 +42,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The products</p>
-      <h2>Five tools. No bundle.</h2>
+      <h2>Six tools. No bundle.</h2>
       <p>Each product does one job and has its own site, its own repository and its own account.</p>
     </div>
 
@@ -79,7 +79,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
 <section class="section" id="principles">
   <div class="wrap">
     <div class="section-head">
-      <h2>What all five have in common.</h2>
+      <h2>What all six have in common.</h2>
     </div>
 
     <ul class="principles">
@@ -100,7 +100,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="stacks-grid wrap">
     <div>
       <h2>Already wired into Stacks.</h2>
-      <p>All five are Stacks apps, and a new Stacks app is scaffolded with the keys for four of them. Fill one in to connect the app.</p>
+      <p>All six are Stacks apps, and a new Stacks app is scaffolded with a key for each of them. Fill one in to connect the app.</p>
       <a class="button quiet" href="https://stacksjs.com">
         About Stacks
         <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>

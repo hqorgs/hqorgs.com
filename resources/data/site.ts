@@ -1,5 +1,5 @@
 /**
- * Everything the site says about itself and about the five products.
+ * Everything the site says about itself and about the six products.
  *
  * One module, so a product's name, address and description are written once
  * and the nav, the product grid, the closing list, the footer and the JSON-LD
@@ -14,7 +14,7 @@ export const site = {
   url: 'https://hqorgs.com',
   github: 'https://github.com/hqorgs',
   title: 'HQ Orgs - Open source tools for running software in production',
-  description: 'Five open source tools for errors, logs, uptime, analytics and audience. Each one stands alone, is MIT licensed, and runs on a server you own.',
+  description: 'Six open source tools for errors, logs, uptime, analytics, audience and support. Each one stands alone and runs on a server you own.',
 }
 
 export interface Product {
@@ -34,7 +34,11 @@ export interface Product {
   icon: string
   /** Screenshot alt text: what is on screen, not what the product is. */
   shot: string
+  /** Set when the whole repository is under one license a URL can name. */
+  license?: string
 }
+
+const MIT = 'https://opensource.org/license/mit'
 
 export const products: Product[] = [
   {
@@ -49,6 +53,7 @@ export const products: Product[] = [
     color: '#e11d48',
     icon: 'i-hugeicons-bug-01',
     shot: 'The BugHQ home page, with a code sample that initializes the SDK',
+    license: MIT,
   },
   {
     slug: 'loghq',
@@ -62,6 +67,7 @@ export const products: Product[] = [
     color: '#047857',
     icon: 'i-hugeicons-file-search',
     shot: 'The LogHQ home page',
+    license: MIT,
   },
   {
     slug: 'statushq',
@@ -75,6 +81,7 @@ export const products: Product[] = [
     color: '#2563eb',
     icon: 'i-hugeicons-activity-01',
     shot: 'The StatusHQ home page',
+    license: MIT,
   },
   {
     slug: 'analyticshq',
@@ -88,6 +95,7 @@ export const products: Product[] = [
     color: '#059669',
     icon: 'i-hugeicons-analytics-01',
     shot: 'The AnalyticsHQ home page',
+    license: MIT,
   },
   {
     slug: 'commshq',
@@ -101,6 +109,21 @@ export const products: Product[] = [
     color: '#c73e2c',
     icon: 'i-hugeicons-megaphone-01',
     shot: 'The CommsHQ home page, with a photograph of a mailer, a notebook and a phone',
+    license: MIT,
+  },
+  {
+    // Open core: the core is MIT, so no single license names the repository.
+    slug: 'hq-support',
+    name: 'HQ.support',
+    category: 'Customer support',
+    headline: 'Customer support you can run yourself.',
+    description: 'A shared inbox, an embeddable messenger, tickets and grounded knowledge. Self-host the MIT core or run a hosted workspace.',
+    host: 'hq.support',
+    url: 'https://hq.support',
+    repo: 'https://github.com/hqorgs/hq.support',
+    color: '#126d60',
+    icon: 'i-hugeicons-customer-support',
+    shot: 'The HQ.support home page',
   },
 ]
 
@@ -114,7 +137,7 @@ export const principles: Principle[] = [
   {
     icon: 'i-hugeicons-puzzle',
     title: 'Separate by design',
-    body: 'Every product has its own accounts, keys and plans. Nothing asks you to adopt the other four.',
+    body: 'Every product has its own accounts, keys and plans. Nothing asks you to adopt the others.',
   },
   {
     icon: 'i-hugeicons-server-stack-01',
@@ -123,8 +146,8 @@ export const principles: Principle[] = [
   },
   {
     icon: 'i-hugeicons-source-code',
-    title: 'Open source, MIT',
-    body: 'All five are MIT licensed. Read the code, change it, and send the fix back.',
+    title: 'Open source',
+    body: 'Five are MIT licensed and HQ.support has an MIT core. Read the code, change it, and send the fix back.',
   },
 ]
 
@@ -137,6 +160,8 @@ export const stacksEnv: { key: string, product: string }[] = [
   { key: 'LOGHQ_KEY', product: 'LogHQ' },
   { key: 'ANALYTICSHQ_SITE_ID', product: 'AnalyticsHQ' },
   { key: 'STATUSHQ_KEY', product: 'StatusHQ' },
+  { key: 'SUPPORTHQ_KEY', product: 'HQ.support' },
+  { key: 'COMMSHQ_KEY', product: 'CommsHQ' },
 ]
 
 /** Organization and product markup for search engines, as one JSON-LD graph. */
@@ -159,7 +184,7 @@ export function structuredData(): string {
         'operatingSystem': 'Web',
         'description': product.description,
         'url': product.url,
-        'license': 'https://opensource.org/license/mit',
+        ...(product.license ? { license: product.license } : {}),
         'publisher': { '@id': `${site.url}/#org` },
       })),
     ],

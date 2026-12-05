@@ -411,7 +411,8 @@ p {
   .product:nth-child(2) { grid-column: span 5; }
   .product:nth-child(3) { grid-column: span 5; }
   .product:nth-child(4) { grid-column: span 7; }
-  .product:nth-child(5) { grid-column: span 12; }
+  .product:nth-child(5) { grid-column: span 7; }
+  .product:nth-child(6) { grid-column: span 5; }
 }
 
 .product {
@@ -529,32 +530,6 @@ p {
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
   background: var(--surface);
-}
-
-@media (min-width: 860px) {
-  /* The last card runs the full width, so it lays out sideways. */
-  .product:nth-child(5) {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  .product:nth-child(5) .product-body {
-    flex: 0 0 44%;
-    align-self: center;
-  }
-
-  .product:nth-child(5) .shot {
-    flex: 1;
-    padding: 2rem 0 0 0;
-  }
-
-  .product:nth-child(5) .shot img {
-    height: 100%;
-    aspect-ratio: auto;
-    max-height: 340px;
-    border-right: 0;
-    border-radius: 12px 0 0 0;
-  }
 }
 
 /* Principles */

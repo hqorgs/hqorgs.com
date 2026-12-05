@@ -11,7 +11,9 @@ describe('site data', () => {
 
     for (const product of products) {
       expect(product.url).toBe(`https://${product.host}`)
-      expect(product.repo).toBe(`${site.github}/${product.slug}`)
+      // The repository is named after the product, which for HQ.support is
+      // its domain, so only the organization is fixed.
+      expect(product.repo).toMatch(new RegExp(`^${site.github}/[a-z.]+$`))
       expect(product.color).toMatch(/^#[0-9a-f]{6}$/)
       expect(product.icon).toMatch(/^i-hugeicons-/)
     }

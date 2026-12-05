@@ -1,6 +1,6 @@
 # HQ Orgs
 
-> HQ Orgs is the home of five open source tools for running software in production: BugHQ, LogHQ, StatusHQ, AnalyticsHQ and CommsHQ. Each product stands alone with its own site, repository and accounts. All five are MIT licensed, self-hostable, and built on the Stacks framework.
+> HQ Orgs is the home of six open source tools for running software in production: BugHQ, LogHQ, StatusHQ, AnalyticsHQ, CommsHQ and HQ.support. Each product stands alone with its own site, repository and accounts. Five are MIT licensed and HQ.support has an MIT core. All are self-hostable and built on the Stacks framework.
 
 ## Products
 
@@ -9,8 +9,9 @@
 - [StatusHQ](https://statushq.org): Status pages and uptime monitoring for HTTP, TLS certificates, DNS records, domain expiry, heartbeats and ports.
 - [AnalyticsHQ](https://analyticshq.org): Privacy-first web analytics stored in Postgres.
 - [CommsHQ](https://commshq.org): Email and SMS campaigns, automation, publishing and commerce marketing for creators.
+- [HQ.support](https://hq.support): Customer support with a shared inbox, an embeddable messenger, tickets and grounded knowledge.
 
 ## Source
 
 - [GitHub organization](https://github.com/hqorgs): Every product's repository.
-- [Stacks](https://stacksjs.com): The framework all five are built on.
+- [Stacks](https://stacksjs.com): The framework all six are built on.

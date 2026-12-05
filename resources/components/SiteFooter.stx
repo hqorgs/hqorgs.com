@@ -8,7 +8,7 @@ const year = new Date().getFullYear()
 
 <footer class="footer">
   <div class="footer-row wrap">
-    <span>&copy; {{ year }} {{ site.name }}. MIT licensed.</span>
+    <span>&copy; {{ year }} {{ site.name }}</span>
     <nav aria-label="Products and source">
       @foreach(products as product)
         <a href="{{ product.url }}">{{ product.name }}</a>
