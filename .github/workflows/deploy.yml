@@ -86,25 +86,24 @@ jobs:
     environment: ${{ github.event.inputs.environment || 'production' }}
 
     steps:
-      # A fresh app has nowhere to deploy to, and a red X on day one is worse
-      # than no deploy, so every step below is gated on the two secrets that
-      # cannot be defaulted. Without them this finishes green with a notice
-      # saying exactly what to add.
+      # Every credential the deploy uses (the SSH key the server trusts, the
+      # Hetzner token, the DNS keys, APP_KEY) is committed encrypted in
+      # .env.production. This one secret, the private key from .env.keys,
+      # decrypts all of them, so it is the only secret the repository holds.
       #
-      # Checked here rather than in `if:` on the job, because a job-level
-      # condition cannot read `secrets`.
+      # Checked in a step because a job-level `if:` cannot read `secrets`. A
+      # deploy that cannot deploy fails: a green run that did nothing leaves
+      # a stale site up with nobody looking.
       - name: Is deployment configured?
         id: check
         env:
           DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
-          if [ -n "$DOTENV_PRIVATE_KEY_PRODUCTION" ] && [ -n "$DEPLOY_SSH_KEY" ]; then
-            echo 'configured=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'configured=false' >> "$GITHUB_OUTPUT"
-            echo '::notice::Deployment is not configured, so this run did nothing. Add DEPLOY_SSH_KEY (a private key the target server trusts) and DOTENV_PRIVATE_KEY_PRODUCTION (from .env.keys) to deploy on every green push to main.'
+          if [ -z "$DOTENV_PRIVATE_KEY_PRODUCTION" ]; then
+            echo '::error::DOTENV_PRIVATE_KEY_PRODUCTION (from .env.keys) is not set, so nothing was deployed.'
+            exit 1
           fi
+          echo 'configured=true' >> "$GITHUB_OUTPUT"
 
       - name: Checkout
         if: steps.check.outputs.configured == 'true'
@@ -131,54 +130,15 @@ jobs:
         if: steps.check.outputs.configured == 'true'
         run: bun install --frozen-lockfile
 
-      # The deploy talks to the server as root over SSH with BatchMode on, so
-      # the key has to be in an agent before it runs - there is no prompt to
-      # fall back to.
-      - name: Load the deploy key
-        if: steps.check.outputs.configured == 'true'
-        uses: webfactory/ssh-agent@v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
-
-      # An agent is not enough on its own. ts-cloud reads the PUBLIC key off
-      # disk to register it on the server, and an agent holds keys in memory
-      # and exposes no path, so the deploy died on "SSH public key not found
-      # at ~/.ssh/id_ed25519.pub" with the agent perfectly loaded. The public
-      # half is derived from the private one rather than carried as a second
-      # secret, so the two can never disagree.
-      - name: Write the deploy key to disk
-        if: steps.check.outputs.configured == 'true'
-        env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/id_ed25519.pub
-          chmod 644 ~/.ssh/id_ed25519.pub
-
       - name: Deploy
         id: deploy
         if: steps.check.outputs.configured == 'true'
         run: ./buddy deploy --${{ github.event.inputs.environment == 'staging' && 'staging' || github.event.inputs.environment == 'development' && 'dev' || 'prod' }} --yes
         env:
-          # Decrypts .env.production. Without it the encrypted values silently
-          # fall back to defaults, which is how an app deploys with the wrong
-          # APP_KEY and invalidates every session it had.
+          # Decrypts .env.production, which carries the deploy's SSH key and
+          # its Hetzner and DNS credentials as well as the app's own values.
+          # Buddy writes the SSH key to a private file for this run only.
           DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
-          # DNS records are written through the registrar that administers the
-          # zone, declared in config/cloud.ts. Keep these in the environment
-          # even when they are also in .env.production — a missing one now
-          # fails loudly instead of reaching for another provider's keys.
-          # This app is a tenant on a shared box. The server is still resolved
-          # through the Hetzner API, and the token lives here, not in
-          # .env.production, which is decrypted onto that box: a release on
-          # disk should not carry a token that can delete servers.
-          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
-          PORKBUN_API_KEY: ${{ secrets.PORKBUN_API_KEY }}
-          PORKBUN_SECRET_KEY: ${{ secrets.PORKBUN_SECRET_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           # macOS resource forks in a tarball built on a developer machine make
           # the extraction on the server noisy and occasionally fatal.
           COPYFILE_DISABLE: '1'

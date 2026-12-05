@@ -28,14 +28,11 @@ A green push to `main` deploys: `CI` runs, then `Deploy` runs
 on the shared Stacks server, and the DNS zone at Porkbun, so the deploy also
 writes the `hqorgs.com` and `www` records and issues their certificates.
 
-The workflow needs these repository secrets:
-
-| Secret | What it is |
-|---|---|
-| `DOTENV_PRIVATE_KEY_PRODUCTION` | Decrypts the committed `.env.production` (from `.env.keys`) |
-| `DEPLOY_SSH_KEY` | A private key the server trusts |
-| `HCLOUD_TOKEN` | Resolves the server through the Hetzner API |
-| `PORKBUN_API_KEY`, `PORKBUN_SECRET_KEY` | Write the DNS records |
+Every credential the deploy uses is committed, encrypted, in `.env.production`:
+the SSH key the server trusts (`DEPLOY_SSH_KEY`), `HCLOUD_TOKEN`, the Porkbun
+keys and `APP_KEY`. The repository holds one secret,
+`DOTENV_PRIVATE_KEY_PRODUCTION` from `.env.keys`, which decrypts them. Change a
+value with `./buddy env:set NAME --stdin --file .env.production` and push.
 
 ## Getting started
 
