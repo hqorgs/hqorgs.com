@@ -5,17 +5,18 @@
     "": {
       "name": "hqorgs",
       "dependencies": {
-        "@stacksjs/actions": "^0.75.777",
-        "@stacksjs/env": "^0.75.777",
-        "@stacksjs/path": "^0.75.777",
-        "@stacksjs/stx": "0.2.983",
-        "stacks": "^0.75.777"
+        "@stacksjs/actions": "^0.75.794",
+        "@stacksjs/env": "^0.75.794",
+        "@stacksjs/path": "^0.75.794",
+        "@stacksjs/stx": "0.2.1012",
+        "stacks": "^0.75.794"
       },
       "devDependencies": {
         "@actions/expressions": "0.3.61",
-        "@stacksjs/components": "0.2.983",
+        "@expo-google-fonts/geist": "^0.4.2",
+        "@stacksjs/components": "0.2.1012",
         "better-dx": "^0.2.42",
-        "bun-plugin-stx": "0.2.983"
+        "bun-plugin-stx": "0.2.1012"
       },
       "system": {
         "bun.sh": "1.4.4",
@@ -62,10 +63,7 @@
       "name": "facebook.com/zstd",
       "version": "1.5.7.2",
       "source": "pantry",
-      "resolved": "registry:facebook.com/zstd@1.5.7.2",
-      "artifacts": {
-        "darwin-arm64": "sha256:7248bcba8e6f7efafa50e3e1c971519148fb6f85bb238c046b83419549ce343d"
-      }
+      "resolved": "registry:facebook.com/zstd@1.5.7.2"
     },
     "git-scm.org@2.56.1.1": {
       "name": "git-scm.org",
@@ -98,10 +96,7 @@
       "name": "gnome.org/libxml2",
       "version": "2.13.9",
       "source": "pantry",
-      "resolved": "registry:gnome.org/libxml2@2.13.9",
-      "artifacts": {
-        "darwin-arm64": "sha256:ddc79aeced22ce5fb30cc93182d9f8fb10d34c23817dbfd341f3bf552d30b58b"
-      }
+      "resolved": "registry:gnome.org/libxml2@2.13.9"
     },
     "gnu.org/binutils@2.46.0.1": {
       "name": "gnu.org/binutils",
@@ -119,10 +114,7 @@
       "name": "gnu.org/gettext",
       "version": "0.21.1",
       "source": "pantry",
-      "resolved": "registry:gnu.org/gettext@0.21.1",
-      "artifacts": {
-        "darwin-arm64": "sha256:814d5b8107c4b668b97fb7520ec33ddab045892c7f24699b84e0ace1e7dd0b29"
-      }
+      "resolved": "registry:gnu.org/gettext@0.21.1"
     },
     "gnu.org/gmp@6.3.0.1": {
       "name": "gnu.org/gmp",
@@ -134,10 +126,7 @@
       "name": "gnu.org/libiconv",
       "version": "1.19.0.2",
       "source": "pantry",
-      "resolved": "registry:gnu.org/libiconv@1.19.0.2",
-      "artifacts": {
-        "darwin-arm64": "sha256:2f65f3bb6c202eda15f7337be2fda8e730bd43641d9aea23de7516a9575c6c0a"
-      }
+      "resolved": "registry:gnu.org/libiconv@1.19.0.2"
     },
     "gnu.org/libidn2@2.3.8.2": {
       "name": "gnu.org/libidn2",
@@ -200,10 +189,7 @@
       "name": "lz4.org",
       "version": "1.11.1",
       "source": "pantry",
-      "resolved": "registry:lz4.org@1.11.1",
-      "artifacts": {
-        "darwin-arm64": "sha256:4c4a215a4c72bd4b1c2721e7dfdda76689d60a832e5f2ae89f8226a040fec73a"
-      }
+      "resolved": "registry:lz4.org@1.11.1"
     },
     "nghttp2.org@1.71.0": {
       "name": "nghttp2.org",
@@ -245,19 +231,13 @@
       "name": "tukaani.org/xz",
       "version": "5.8.2.1",
       "source": "pantry",
-      "resolved": "registry:tukaani.org/xz@5.8.2.1",
-      "artifacts": {
-        "darwin-arm64": "sha256:092511cdc1ad8c0216eb0d288cb75bfbf0fa9af816bc6fdc830dca7dca1d5510"
-      }
+      "resolved": "registry:tukaani.org/xz@5.8.2.1"
     },
     "zlib.net@1.4": {
       "name": "zlib.net",
       "version": "1.4",
       "source": "pantry",
-      "resolved": "registry:zlib.net@1.4",
-      "artifacts": {
-        "darwin-arm64": "sha256:78e4416c636603c91278e7c1ed3f557a5e93969007704921dfb3179fd7d3aa70"
-      }
+      "resolved": "registry:zlib.net@1.4"
     }
   }
 }
