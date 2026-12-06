@@ -25,7 +25,7 @@ describe('site data', () => {
       expect(labelFor(product)).toBe(product.soon ? 'In development' : product.host)
     }
 
-    expect(products.filter(product => product.soon).map(product => product.slug)).toEqual(['mapshq'])
+    expect(products.filter(product => product.soon).map(product => product.slug)).toEqual([])
   })
 
   it('has a screenshot on disk for every product', () => {

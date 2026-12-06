@@ -138,7 +138,6 @@ export const products: Product[] = [
     shot: 'The HQ.support home page',
   },
   {
-    // Not launched: mapshq.org has no site yet.
     slug: 'mapshq',
     name: 'MapsHQ',
     category: 'Address search and geocoding',
@@ -151,7 +150,6 @@ export const products: Product[] = [
     icon: 'i-hugeicons-location-01',
     shot: 'The MapsHQ home page',
     license: MIT,
-    soon: true,
   },
 ]
 
