@@ -1,5 +1,5 @@
 /**
- * Everything the site says about itself and about the six products.
+ * Everything the site says about itself and about the seven products.
  *
  * One module, so a product's name, address and description are written once
  * and the nav, the product grid, the closing list, the footer and the JSON-LD
@@ -14,7 +14,7 @@ export const site = {
   url: 'https://hqorgs.com',
   github: 'https://github.com/hqorgs',
   title: 'HQ Orgs - Open source tools for running software in production',
-  description: 'Six open source tools for errors, logs, uptime, analytics, audience and support. Each one stands alone and runs on a server you own.',
+  description: 'Seven tools for errors, logs, uptime, analytics, audience, support and maps. Each one stands alone and runs on a server you own.',
 }
 
 export interface Product {
@@ -36,6 +36,18 @@ export interface Product {
   shot: string
   /** Set when the whole repository is under one license a URL can name. */
   license?: string
+  /** Set while the product has no public site yet: its links go to the repository. */
+  soon?: true
+}
+
+/** Where a product's card and list entry lead: its site, or its repository until it has one. */
+export function linkFor(product: Product): string {
+  return product.soon ? product.repo : product.url
+}
+
+/** The words on that link. */
+export function labelFor(product: Product): string {
+  return product.soon ? 'In development' : product.host
 }
 
 const MIT = 'https://opensource.org/license/mit'
@@ -125,6 +137,21 @@ export const products: Product[] = [
     icon: 'i-hugeicons-customer-support',
     shot: 'The HQ.support home page',
   },
+  {
+    // Not launched: mapshq.org has no site yet and the repository names no license.
+    slug: 'mapshq',
+    name: 'MapsHQ',
+    category: 'Address search and geocoding',
+    headline: 'Find any address as it is typed.',
+    description: 'A typeahead and geocoding API for North America and Europe, built on open address data.',
+    host: 'mapshq.org',
+    url: 'https://mapshq.org',
+    repo: 'https://github.com/hqorgs/mapshq',
+    color: '#0d7377',
+    icon: 'i-hugeicons-location-01',
+    shot: 'The MapsHQ home page',
+    soon: true,
+  },
 ]
 
 export interface Principle {
@@ -147,7 +174,7 @@ export const principles: Principle[] = [
   {
     icon: 'i-hugeicons-source-code',
     title: 'Open source',
-    body: 'Five are MIT licensed and HQ.support has an MIT core. Read the code, change it, and send the fix back.',
+    body: 'Five are MIT licensed and HQ.support has an MIT core. MapsHQ is still in development, with its source public. Read the code, change it, and send the fix back.',
   },
 ]
 
@@ -162,6 +189,7 @@ export const stacksEnv: { key: string, product: string }[] = [
   { key: 'STATUSHQ_KEY', product: 'StatusHQ' },
   { key: 'SUPPORTHQ_KEY', product: 'HQ.support' },
   { key: 'COMMSHQ_KEY', product: 'CommsHQ' },
+  { key: 'MAPSHQ_KEY', product: 'MapsHQ' },
 ]
 
 /** Organization and product markup for search engines, as one JSON-LD graph. */
@@ -183,7 +211,7 @@ export function structuredData(): string {
         'applicationCategory': 'DeveloperApplication',
         'operatingSystem': 'Web',
         'description': product.description,
-        'url': product.url,
+        'url': linkFor(product),
         ...(product.license ? { license: product.license } : {}),
         'publisher': { '@id': `${site.url}/#org` },
       })),

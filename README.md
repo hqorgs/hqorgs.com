@@ -4,9 +4,9 @@
 
 # hqorgs.com
 
-The website for [HQ Orgs](https://hqorgs.com): one page that introduces the six
+The website for [HQ Orgs](https://hqorgs.com): one page that introduces the seven
 products in the [hqorgs](https://github.com/hqorgs) organization: BugHQ, LogHQ,
-StatusHQ, AnalyticsHQ, CommsHQ and HQ.support. A [Stacks](https://stacksjs.com) application.
+StatusHQ, AnalyticsHQ, CommsHQ, HQ.support and MapsHQ. A [Stacks](https://stacksjs.com) application.
 
 ## How the site is put together
 

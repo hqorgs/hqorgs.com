@@ -413,6 +413,26 @@ p {
   .product:nth-child(4) { grid-column: span 7; }
   .product:nth-child(5) { grid-column: span 7; }
   .product:nth-child(6) { grid-column: span 5; }
+
+  /* The seventh has the row to itself, so it lies on its side. */
+  .product:nth-child(7) {
+    grid-column: span 12;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .product:nth-child(7) .product-body {
+    flex: 0 0 42%;
+    align-self: center;
+  }
+
+  .product:nth-child(7) .shot {
+    flex: 1;
+    margin: 0;
+    padding: clamp(1.4rem, 2.6vw, 2rem) clamp(1.4rem, 2.6vw, 2rem) 0 0;
+    display: flex;
+    align-items: flex-end;
+  }
 }
 
 .product {

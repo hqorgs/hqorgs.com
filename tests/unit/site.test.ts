@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
+import { labelFor, linkFor, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
 
 const root = join(import.meta.dir, '../..')
 
@@ -17,6 +17,15 @@ describe('site data', () => {
       expect(product.color).toMatch(/^#[0-9a-f]{6}$/)
       expect(product.icon).toMatch(/^i-hugeicons-/)
     }
+  })
+
+  it('sends a product with no site yet to its repository', () => {
+    for (const product of products) {
+      expect(linkFor(product)).toBe(product.soon ? product.repo : product.url)
+      expect(labelFor(product)).toBe(product.soon ? 'In development' : product.host)
+    }
+
+    expect(products.filter(product => product.soon).map(product => product.slug)).toEqual(['mapshq'])
   })
 
   it('has a screenshot on disk for every product', () => {

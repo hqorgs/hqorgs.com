@@ -1,7 +1,7 @@
 @extends('default')
 @section('content')
 <script server>
-import { principles, products, site, stacksEnv, structuredData } from '../data/site'
+import { labelFor, linkFor, principles, products, site, stacksEnv, structuredData } from '../data/site'
 
 const jsonLd = structuredData()
 
@@ -11,6 +11,9 @@ const fanned = [products[4], products[2], products[0]]
 // One line per key, joined here: a loop inside <pre> would print its own
 // indentation and line breaks into the sample. The keys are constants from
 // the data module, so there is nothing to escape.
+// Each product with the address its links use, resolved once for the template.
+const listed = products.map(product => ({ ...product, href: linkFor(product), label: labelFor(product) }))
+
 const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).join('\n')
 </script>
 
@@ -18,7 +21,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="hero-grid wrap">
     <div>
       <h1>One headquarters for everything you ship.</h1>
-      <p class="lede">Six open source tools for errors, logs, uptime, analytics, audience and support. Use one, or all six.</p>
+      <p class="lede">Seven tools for errors, logs, uptime, analytics, audience, support and maps. Use one, or all seven.</p>
       <div class="actions">
         <a class="button" href="#products">
           Meet the products
@@ -42,12 +45,12 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The products</p>
-      <h2>Six tools. No bundle.</h2>
+      <h2>Seven tools. No bundle.</h2>
       <p>Each product does one job and has its own site, its own repository and its own account.</p>
     </div>
 
     <div class="products">
-      @foreach(products as product)
+      @foreach(listed as product)
         <article class="product" style="--brand: {{ product.color }}">
           <div class="product-body">
             <div class="product-top">
@@ -60,8 +63,8 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
             <p class="headline">{{ product.headline }}</p>
             <p class="description">{{ product.description }}</p>
             <p class="product-links">
-              <a class="primary" href="{{ product.url }}">
-                {{ product.host }}
+              <a class="primary" href="{{ product.href }}">
+                {{ product.label }}
                 <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
               </a>
               <a class="source" href="{{ product.repo }}">Source</a>
@@ -79,7 +82,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
 <section class="section" id="principles">
   <div class="wrap">
     <div class="section-head">
-      <h2>What all six have in common.</h2>
+      <h2>What all seven have in common.</h2>
     </div>
 
     <ul class="principles">
@@ -100,7 +103,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="stacks-grid wrap">
     <div>
       <h2>Already wired into Stacks.</h2>
-      <p>All six are Stacks apps, and a new Stacks app is scaffolded with a key for each of them. Fill one in to connect the app.</p>
+      <p>All seven are Stacks apps, and a new Stacks app is scaffolded with a key for each of them. Fill one in to connect the app.</p>
       <a class="button quiet" href="https://stacksjs.com">
         About Stacks
         <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
@@ -122,13 +125,13 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
     </div>
 
     <ul class="directory">
-      @foreach(products as product)
+      @foreach(listed as product)
         <li>
-          <a href="{{ product.url }}" style="--brand: {{ product.color }}">
+          <a href="{{ product.href }}" style="--brand: {{ product.color }}">
             <span class="name">{{ product.name }}</span>
             <span class="category">{{ product.category }}</span>
             <span class="host">
-              {{ product.host }}
+              {{ product.label }}
               <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
             </span>
           </a>
