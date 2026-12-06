@@ -14,7 +14,7 @@ export const site = {
   url: 'https://hqorgs.com',
   github: 'https://github.com/hqorgs',
   title: 'HQ Orgs - Open source tools for running software in production',
-  description: 'Seven tools for errors, logs, uptime, analytics, audience, support and maps. Each one stands alone and runs on a server you own.',
+  description: 'Seven open source tools for errors, logs, uptime, analytics, audience, support and maps. Each one stands alone and runs on a server you own.',
 }
 
 export interface Product {
@@ -138,7 +138,7 @@ export const products: Product[] = [
     shot: 'The HQ.support home page',
   },
   {
-    // Not launched: mapshq.org has no site yet and the repository names no license.
+    // Not launched: mapshq.org has no site yet.
     slug: 'mapshq',
     name: 'MapsHQ',
     category: 'Address search and geocoding',
@@ -150,6 +150,7 @@ export const products: Product[] = [
     color: '#0d7377',
     icon: 'i-hugeicons-location-01',
     shot: 'The MapsHQ home page',
+    license: MIT,
     soon: true,
   },
 ]
@@ -174,7 +175,7 @@ export const principles: Principle[] = [
   {
     icon: 'i-hugeicons-source-code',
     title: 'Open source',
-    body: 'Five are MIT licensed and HQ.support has an MIT core. MapsHQ is still in development, with its source public. Read the code, change it, and send the fix back.',
+    body: 'Six are MIT licensed and HQ.support has an MIT core. Read the code, change it, and send the fix back.',
   },
 ]
 

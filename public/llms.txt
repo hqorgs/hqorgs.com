@@ -1,6 +1,6 @@
 # HQ Orgs
 
-> HQ Orgs is the home of seven tools for running software in production: BugHQ, LogHQ, StatusHQ, AnalyticsHQ, CommsHQ, HQ.support and MapsHQ. Each product stands alone with its own site, repository and accounts. Five are MIT licensed and HQ.support has an MIT core. MapsHQ is in development and its source is public. All are self-hostable and built on the Stacks framework.
+> HQ Orgs is the home of seven open source tools for running software in production: BugHQ, LogHQ, StatusHQ, AnalyticsHQ, CommsHQ, HQ.support and MapsHQ. Each product stands alone with its own site, repository and accounts. Six are MIT licensed and HQ.support has an MIT core. MapsHQ is still in development. All are self-hostable and built on the Stacks framework.
 
 ## Products
 

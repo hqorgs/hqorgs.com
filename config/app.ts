@@ -12,7 +12,7 @@ export default {
   name: env.APP_NAME ?? 'HQ Orgs',
   // Shown on the starter page, the coming-soon page, and any page that sets
   // no description of its own.
-  description: 'Seven tools for errors, logs, uptime, analytics, audience, support and maps.',
+  description: 'Seven open source tools for errors, logs, uptime, analytics, audience, support and maps.',
   env: env.APP_ENV ?? 'local',
   url: env.APP_URL ?? 'stacks.localhost',
   redirectUrls: [],

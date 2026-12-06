@@ -21,7 +21,7 @@ const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).
   <div class="hero-grid wrap">
     <div>
       <h1>One headquarters for everything you ship.</h1>
-      <p class="lede">Seven tools for errors, logs, uptime, analytics, audience, support and maps. Use one, or all seven.</p>
+      <p class="lede">Seven open source tools for errors, logs, uptime, analytics, audience, support and maps. Use one, or all seven.</p>
       <div class="actions">
         <a class="button" href="#products">
           Meet the products
