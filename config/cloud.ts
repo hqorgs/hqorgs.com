@@ -22,12 +22,15 @@ export const tsCloud: TsCloudConfig = {
 
   stateDir: 'storage/cloud',
 
-  // A tenant on the shared stacks box, not a server of its own. It owns only
-  // what `project.slug` names: /etc/rpx/sites.d/hqorgs.json, its certificate
-  // units and /var/www/hqorgs-*.
+  // A tenant on the shared HQ Graviton4 r8g.xlarge box (`hq-production-app`).
   cloud: {
-    provider: 'hetzner',
-    attachTo: 'stacks',
+    provider: 'ssh',
+    attachTo: 'hq',
+  },
+
+  ssh: {
+    hosts: [{ host: '184.197.11.148', user: 'ubuntu', sudo: true }],
+    hostKey: 'accept-new',
   },
 
   mode: 'server',
@@ -50,7 +53,7 @@ export const tsCloud: TsCloudConfig = {
     // deploy writes the apex and www records there from the sites below, with
     // PORKBUN_API_KEY and PORKBUN_SECRET_KEY from the environment.
     dns: {
-      provider: 'porkbun',
+      provider: 'cloudflare',
       domain: 'hqorgs.com',
     },
 
