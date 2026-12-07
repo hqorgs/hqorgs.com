@@ -191,9 +191,12 @@ export const stacksEnv: { key: string, product: string }[] = [
   { key: 'MAPSHQ_KEY', product: 'MapsHQ' },
 ]
 
-/** Organization and product markup for search engines, as one JSON-LD graph. */
+/** Organization and product markup for search engines, as one JSON-LD graph (memoised once at module load). */
+let cachedStructuredData: string | null = null
 export function structuredData(): string {
-  return JSON.stringify({
+  if (cachedStructuredData !== null)
+    return cachedStructuredData
+  cachedStructuredData = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -216,4 +219,10 @@ export function structuredData(): string {
       })),
     ],
   })
+  return cachedStructuredData
 }
+
+/** Pre-resolved product directory and .env sample so SSR never rebuilds them per request. */
+export const listedProducts = products.map(product => ({ ...product, href: linkFor(product), label: labelFor(product) }))
+export const fannedProducts = [products[4], products[2], products[0]]
+export const stacksEnvLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).join('\n')

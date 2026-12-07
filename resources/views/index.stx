@@ -1,20 +1,9 @@
 @extends('default')
 @section('content')
 <script server>
-import { labelFor, linkFor, principles, products, site, stacksEnv, structuredData } from '../data/site'
+import { fannedProducts as fanned, listedProducts as listed, principles, site, stacksEnvLines as envLines, structuredData } from '../data/site'
 
 const jsonLd = structuredData()
-
-// The hero fans three home pages; the last one listed sits on top.
-const fanned = [products[4], products[2], products[0]]
-
-// One line per key, joined here: a loop inside <pre> would print its own
-// indentation and line breaks into the sample. The keys are constants from
-// the data module, so there is nothing to escape.
-// Each product with the address its links use, resolved once for the template.
-const listed = products.map(product => ({ ...product, href: linkFor(product), label: labelFor(product) }))
-
-const envLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).join('\n')
 </script>
 
 <section class="hero">
