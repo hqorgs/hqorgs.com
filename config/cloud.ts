@@ -81,9 +81,12 @@ export const tsCloud: TsCloudConfig = {
       root: '.',
       path: '/',
       domain: APP_DOMAIN,
-      start: 'bun node_modules/@stacksjs/buddy/dist/serve-entry.js',
+      start: 'bun --smol node_modules/@stacksjs/buddy/dist/serve-entry.js',
       // Picked from a live `ss -lntp` on the box: nothing held 3560 to 3569.
       port: 3560,
+      scheduler: false,
+      memoryHigh: '128M',
+      memoryMax: '256M',
       preStart: [
         'bun install --frozen-lockfile',
         `mkdir -p ${DATA_DIR}/db-snapshot`,
@@ -117,8 +120,10 @@ export const tsCloud: TsCloudConfig = {
     // only through the site's same-origin proxy.
     api: {
       root: '.',
-      start: 'bun node_modules/@stacksjs/actions/dist/serve/api.js',
+      start: 'bun --smol node_modules/@stacksjs/actions/dist/serve/api.js',
       port: 3568,
+      memoryHigh: '96M',
+      memoryMax: '192M',
       preStart: ['bun install --frozen-lockfile'],
       env: {
         HOST: '127.0.0.1',
