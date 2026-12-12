@@ -5,24 +5,24 @@
     "": {
       "name": "hqorgs",
       "dependencies": {
-        "@stacksjs/actions": "^0.75.794",
-        "@stacksjs/env": "^0.75.794",
-        "@stacksjs/path": "^0.75.794",
-        "@stacksjs/stx": "0.2.1012",
-        "stacks": "^0.75.794"
+        "@stacksjs/actions": "^0.75.829",
+        "@stacksjs/env": "^0.75.829",
+        "@stacksjs/path": "^0.75.829",
+        "@stacksjs/stx": "0.2.1030",
+        "stacks": "^0.75.829"
       },
       "devDependencies": {
-        "@actions/expressions": "0.3.61",
+        "@actions/expressions": "0.3.62",
         "@expo-google-fonts/geist": "^0.4.2",
-        "@stacksjs/components": "0.2.1012",
-        "better-dx": "^0.2.42",
-        "bun-plugin-stx": "0.2.1012"
+        "@stacksjs/components": "0.2.1030",
+        "better-dx": "^0.2.47",
+        "bun-plugin-stx": "0.2.1030"
       },
       "system": {
         "bun.sh": "1.4.4",
         "curl.se": "^8.23.0.2",
         "git-scm.org": "^2.56.1",
-        "github.com/mail-os/mail": "^0.3.2",
+        "github.com/mail-os/mail": "^0.3.10",
         "sqlite.org": "^3.47.2"
       }
     },
