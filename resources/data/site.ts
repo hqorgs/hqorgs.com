@@ -151,6 +151,34 @@ export const products: Product[] = [
     shot: 'The MapsHQ home page',
     license: MIT,
   },
+  {
+    slug: 'infrahq',
+    name: 'InfraHQ',
+    category: 'Multi-cloud monitoring',
+    headline: 'Monitor AWS, Google Cloud, and Hetzner from one fast UI.',
+    description: 'Discovers compute, databases, buckets, security posture, and monthly spend across AWS, Google Cloud, and Hetzner in one open-source cockpit.',
+    host: 'infrahq.org',
+    url: 'https://infrahq.org',
+    repo: 'https://github.com/hqorgs/infrahq',
+    color: '#d97706',
+    icon: 'i-hugeicons-server-stack-01',
+    shot: 'The InfraHQ home page with a live multi-cloud fleet map and spend graph',
+    license: MIT,
+  },
+  {
+    slug: 'storagehq',
+    name: 'StorageHQ',
+    category: 'Buckets and media CDN',
+    headline: 'Every cloud bucket in one media-first console, with instant cdnhq.org transform URLs.',
+    description: 'Unifies AWS S3, Google Cloud Storage, Hetzner Object Storage, Cloudflare R2, and Backblaze B2 with zero-ffmpeg on-the-fly media APIs on cdnhq.org.',
+    host: 'storagehq.org',
+    url: 'https://storagehq.org',
+    repo: 'https://github.com/hqorgs/storagehq',
+    color: '#0284c7',
+    icon: 'i-hugeicons-folder-02',
+    shot: 'The StorageHQ home page with the live cdnhq.org query parameter studio',
+    license: MIT,
+  },
 ]
 
 export interface Principle {
@@ -189,6 +217,8 @@ export const stacksEnv: { key: string, product: string }[] = [
   { key: 'SUPPORTHQ_KEY', product: 'HQ.support' },
   { key: 'COMMSHQ_KEY', product: 'CommsHQ' },
   { key: 'MAPSHQ_KEY', product: 'MapsHQ' },
+  { key: 'INFRAHQ_KEY', product: 'InfraHQ' },
+  { key: 'STORAGEHQ_KEY', product: 'StorageHQ' },
 ]
 
 /** Organization and product markup for search engines, as one JSON-LD graph (memoised once at module load). */
