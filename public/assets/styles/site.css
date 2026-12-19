@@ -419,6 +419,15 @@ p {
 }
 
 .section[id] { scroll-margin-top: 4rem; }
+#products { padding-top: clamp(2rem, 4vw, 4rem); }
+.product-links .estimate-link {
+  position: relative;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 860px) and (max-width: 1100px) {
+  .product:nth-child(n+7) { grid-column: span 6; }
+}
 .section-head a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .product {

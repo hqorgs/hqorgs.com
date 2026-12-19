@@ -2,7 +2,7 @@ import { catalog } from '../../resources/data/bundle'
 import { describe, expect, it } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fannedProducts, labelFor, linkFor, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
+import { fannedProducts, labelFor, linkFor, listedProducts, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
 
 const root = join(import.meta.dir, '../..')
 
@@ -25,6 +25,14 @@ describe('site data', () => {
 
   it('covers the full plan catalog and the free project manager', () => {
     expect(products.map(p => p.name).sort()).toEqual([...catalog.map(p => p.name), 'ProjectsHQ'].sort())
+  })
+
+  it('links each paid product to its first monthly plan', () => {
+    for (const app of catalog) {
+      const card = listedProducts.find(entry => entry.name === app.name)
+      expect(card?.estimate).toBe(`/?${app.slug}=${app.plans[0]!.key}#bundle`)
+    }
+    expect(listedProducts.find(entry => entry.slug === 'projectshq')?.monthly).toBe('Free')
   })
 
   it('sends a product with no site yet to its repository', () => {

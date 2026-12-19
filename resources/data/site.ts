@@ -1,3 +1,5 @@
+import { catalog } from './bundle'
+
 /**
  * Everything the site says about itself and about the products.
  *
@@ -57,7 +59,7 @@ export const products: Product[] = [
     slug: 'bughq',
     name: 'BugHQ',
     category: 'Error tracking',
-    headline: 'Error tracking for people who ship.',
+    headline: 'See who a bug affects.',
     description: 'Captures production errors from browsers, servers, mobile and desktop apps, folds duplicates into one issue, and shows who it affects.',
     host: 'bughq.org',
     url: 'https://bughq.org',
@@ -71,7 +73,7 @@ export const products: Product[] = [
     slug: 'loghq',
     name: 'LogHQ',
     category: 'Log management',
-    headline: 'Log management for people who ship.',
+    headline: 'Follow a request across services.',
     description: 'Ship structured logs from anything that can make an HTTP request, then search, filter and correlate them by trace and request.',
     host: 'loghq.org',
     url: 'https://loghq.org',
@@ -156,8 +158,8 @@ export const products: Product[] = [
     soon: true,
     name: 'InfraHQ',
     category: 'Multi-cloud monitoring',
-    headline: 'Monitor AWS, Google Cloud, and Hetzner from one fast UI.',
-    description: 'Discovers compute, databases, buckets, security posture, and monthly spend across AWS, Google Cloud, and Hetzner in one open-source cockpit.',
+    headline: 'Track costs across clouds.',
+    description: 'See compute, databases, buckets and security findings across AWS, Google Cloud and Hetzner alongside monthly spend.',
     host: 'infrahq.org',
     url: 'https://infrahq.org',
     repo: 'https://github.com/hqorgs/infrahq',
@@ -287,6 +289,16 @@ export function structuredData(): string {
 }
 
 /** Pre-resolved product directory and .env sample so SSR never rebuilds them per request. */
-export const listedProducts = products.map(product => ({ ...product, href: linkFor(product), label: labelFor(product) }))
+export const listedProducts = products.map((product) => {
+  const app = catalog.find(entry => entry.name === product.name)
+  const first = app?.plans[0]
+  return {
+    ...product,
+    href: linkFor(product),
+    label: labelFor(product),
+    estimate: app && first ? `/?${app.slug}=${first.key}#bundle` : '',
+    monthly: first ? `From $${first.cents / 100}/mo` : 'Free',
+  }
+})
 export const fannedProducts = [products[4], products[2], products[0]]
 export const stacksEnvLines = stacksEnv.map(line => `<span class="key">${line.key}</span>=`).join('\n')

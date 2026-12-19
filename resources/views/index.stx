@@ -63,6 +63,11 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
               @if(!product.soon)
                 <a class="source" href="{{ product.repo }}">Source</a>
               @endif
+              @if(product.estimate)
+                <a class="estimate-link" href="{{ product.estimate }}" aria-label="Estimate {{ product.name }} bundle savings, {{ product.monthly }}">{{ product.monthly }}</a>
+              @else
+                <span class="estimate-link">{{ product.monthly }}</span>
+              @endif
             </p>
           </div>
           @if(product.shot)
