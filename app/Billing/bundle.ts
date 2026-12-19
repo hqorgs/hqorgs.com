@@ -11,7 +11,7 @@ interface StripeApi {
 
 type Mode = 'test' | 'live'
 
-async function coupon(api: StripeApi, product: string) {
+export async function ensureBundleCoupon(api: StripeApi, product: string) {
   const id = `hq_stacks_v1_${product}`
   try {
     const existing = await api.coupons.retrieve(id, { expand: ['applies_to'] })
@@ -108,7 +108,7 @@ export async function fulfill(email: string, api: StripeApi, mode: Mode) {
 
   const pending = items.filter(item => !item.active)
   for (const item of pending) {
-    const couponId = await coupon(api, item.product)
+    const couponId = await ensureBundleCoupon(api, item.product)
     const current = await inspect(api, item.subscription, email, mode)
     if (!current || current.id !== item.id || current.product !== item.product || current.plan !== item.plan || current.app !== item.app)
       throw new Error('Subscription changed')

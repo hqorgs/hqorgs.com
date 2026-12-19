@@ -93,3 +93,11 @@ value with `./buddy env:set NAME --stdin --file .env.production` and push.
   commit a copy of the whole tree instead.
 
 Read more at [stacksjs.com/docs](https://stacksjs.com/docs).
+
+## Checking Stripe in a sandbox
+
+With a dedicated sandbox key in `HQ_BUNDLE_SANDBOX_KEY`, run
+`bun scripts/check-bundle.ts`. This creates a disposable customer using
+Stripe's Visa test payment method and one monthly plan per priced app. It
+checks the next invoice for each, retries activation, removes the customer
+and coupons, and archives the products. It never runs during deployment.
