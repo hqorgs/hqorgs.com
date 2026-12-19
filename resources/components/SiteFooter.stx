@@ -1,10 +1,9 @@
 {{-- The footer of every page. The product links come from the same list the
   page renders, so a new product appears here without an edit. --}}
 <script server>
-import { linkFor, products, site } from '../data/site'
+import { listedProducts as links, site } from '../data/site'
 
 const year = new Date().getFullYear()
-const links = products.map(product => ({ name: product.name, href: linkFor(product) }))
 </script>
 
 <footer class="footer">

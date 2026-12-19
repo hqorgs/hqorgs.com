@@ -2,7 +2,7 @@ import { catalog } from '../../resources/data/bundle'
 import { describe, expect, it } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fannedProducts, labelFor, linkFor, listedProducts, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
+import { fannedProducts, listedProducts, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
 
 const root = join(import.meta.dir, '../..')
 
@@ -35,13 +35,15 @@ describe('site data', () => {
     expect(listedProducts.find(entry => entry.slug === 'projectshq')?.monthly).toBe('Free')
   })
 
-  it('sends a product with no site yet to its repository', () => {
-    for (const product of products) {
-      expect(linkFor(product)).toBe(product.soon ? product.repo : product.url)
-      expect(labelFor(product)).toBe(product.soon ? 'In development' : product.host)
+  it('links all product cards, search results and the machine-readable directory to the public sites', () => {
+    const directory = readFileSync(join(root, 'public/llms.txt'), 'utf8')
+    const graph = JSON.parse(structuredData())['@graph']
+    for (const product of listedProducts) {
+      expect(product.href).toBe(product.url)
+      expect(product.label).toBe(product.host)
+      expect(directory).toContain(`[${product.name}](${product.url})`)
+      expect(graph.find((entry: { name: string }) => entry.name === product.name)?.url).toBe(product.url)
     }
-
-    expect(products.filter(product => product.soon).map(product => product.slug)).toEqual(['infrahq', 'storagehq'])
   })
 
   it('has a screenshot on disk for each advertised preview and every hero image', () => {

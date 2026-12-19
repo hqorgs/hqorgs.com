@@ -38,18 +38,6 @@ export interface Product {
   shot?: string
   /** Set when the whole repository is under one license a URL can name. */
   license?: string
-  /** Set while the product has no public site yet: its links go to the repository. */
-  soon?: true
-}
-
-/** Where a product's card and list entry lead: its site, or its repository until it has one. */
-export function linkFor(product: Product): string {
-  return product.soon ? product.repo : product.url
-}
-
-/** The words on that link. */
-export function labelFor(product: Product): string {
-  return product.soon ? 'In development' : product.host
 }
 
 const MIT = 'https://opensource.org/license/mit'
@@ -155,7 +143,6 @@ export const products: Product[] = [
   },
   {
     slug: 'infrahq',
-    soon: true,
     name: 'InfraHQ',
     category: 'Multi-cloud monitoring',
     headline: 'Track costs across clouds.',
@@ -169,7 +156,6 @@ export const products: Product[] = [
   },
   {
     slug: 'storagehq',
-    soon: true,
     name: 'StorageHQ',
     category: 'Buckets and media CDN',
     headline: 'Manage storage and deliver media.',
@@ -279,7 +265,7 @@ export function structuredData(): string {
         'applicationCategory': 'DeveloperApplication',
         'operatingSystem': 'Web',
         'description': product.description,
-        'url': linkFor(product),
+        'url': product.url,
         ...(product.license ? { license: product.license } : {}),
         'publisher': { '@id': `${site.url}/#org` },
       })),
@@ -294,8 +280,8 @@ export const listedProducts = products.map((product) => {
   const first = app?.plans[0]
   return {
     ...product,
-    href: linkFor(product),
-    label: labelFor(product),
+    href: product.url,
+    label: product.host,
     estimate: app && first ? `/?${app.slug}=${first.key}#bundle` : '',
     monthly: first ? `From $${first.cents / 100}/mo` : 'Free',
   }
