@@ -2,6 +2,7 @@
 @section('content')
 <script server>
 const pageTitle = 'Confirm your Stacks bundle'
+const pageDescription = 'Confirm your Buddy connection to check eligible monthly HQ plans and apply the Stacks discount.'
 const canonicalPath = '/activate'
 </script>
 <script client>
@@ -45,17 +46,17 @@ async function activate() {
   }
 }
 </script>
-<section class="section wrap">
+<section class="activation section wrap">
   <div class="section-head">
     <p class="eyebrow">Stacks bundle</p>
     <h1>Confirm your discount</h1>
-    <p>Check all HQ subscriptions billed to the email that received this link. With at least two eligible apps, each new discount takes 20% off the monthly base fee for 12 months from activation.</p>
-    <p>No charge today. Usage, annual plans and other promotions are excluded. Only confirm if you approved the Buddy connection.</p>
+    <p>Get 20% off monthly base fees for 12 months when at least two eligible HQ apps use this billing email.</p>
+    <p>Only continue if you approved the Buddy connection. Checking your plans won’t charge you or start a subscription.</p>
     <div class="actions">
       <button class="button" type="button" @click="activate()" :disabled="pending() || finished()">Check and apply discount</button>
-      <a class="button quiet" href="/#bundle">See terms</a>
+      <a class="button quiet" href="/#bundle">View bundle details</a>
     </div>
-    <p role="status" aria-live="polite">{{ message() }}</p>
+    <p role="status" aria-live="polite" :class="message() ? 'activation-status' : ''">{{ message() }}</p>
   </div>
 </section>
 @endsection
