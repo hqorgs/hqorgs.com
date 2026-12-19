@@ -48,7 +48,8 @@ describe('site data', () => {
 
   it('has a screenshot on disk for each advertised preview and every hero image', () => {
     for (const product of [...products.filter(item => item.shot), ...fannedProducts])
-      expect(existsSync(join(root, 'public/images/products', `${product.slug}.jpg`))).toBe(true)
+      for (const width of [640, 1200])
+        expect(existsSync(join(root, 'public/images/products', `${product.slug}-${width}.webp`))).toBe(true)
   })
 
   it('names only keys that buddy new writes into a new app', () => {
