@@ -1,5 +1,5 @@
 // Monthly base prices in USD cents. Each app can contribute one paid plan.
-// The same catalog validates the operator's billing request and the public estimate.
+// The same catalog validates Stripe subscriptions and the public estimate.
 export const percentOff = 20
 export const months = 12
 export const minimumApps = 2
@@ -47,14 +47,6 @@ export function quoteBundle(selection: Record<string, unknown>) {
   })
   const eligible = lines.length >= minimumApps
   const savings = eligible ? Math.round(subtotal * percentOff / 100) : 0
-  const body = [
-    'I’d like to request the Stacks monthly bundle for these plans.',
-    ...lines,
-    '',
-    'Stacks project URL or repository:',
-    'Team name and billing email:',
-    'Please confirm eligibility and the first discounted invoice.',
-  ].join('\r\n')
   return {
     options,
     eligible,
@@ -62,6 +54,5 @@ export function quoteBundle(selection: Record<string, unknown>) {
     subtotal: usd(subtotal),
     savings: usd(savings),
     total: usd(subtotal - savings),
-    request: eligible ? `mailto:hi@stacksjs.com?subject=Stacks%20HQ%20bundle&body=${encodeURIComponent(body)}` : '',
   }
 }

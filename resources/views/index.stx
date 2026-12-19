@@ -79,7 +79,7 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
     <div class="section-head">
       <p class="eyebrow">Stacks bundle</p>
       <h2 id="bundle-heading">Save {{ percentOff }}% on {{ minimumApps }} or more apps.</h2>
-      <p>Use Stacks for your project? Choose a monthly plan for each app your team needs. Once we verify your project and billing accounts, you get {{ percentOff }}% off each base fee for {{ months }} months.</p>
+      <p>Compare monthly plans below. Connect once with Buddy to check all eligible Stripe subscriptions under the same billing email.</p>
     </div>
     <div class="bundle-grid">
       <form action="/#estimate" method="get">
@@ -112,14 +112,11 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
           <div><dt>Stacks savings</dt><dd>{{ bundle.savings }}</dd></div>
           <div><dt>After discount</dt><dd>{{ bundle.total }}</dd></div>
         </dl>
-        @if(bundle.eligible)
-          <a class="button" href="{{ bundle.request }}">Request by email</a>
-          <p>Send the plans listed above to hi@stacksjs.com with a project link and your billing email. Keep keys and credentials private.</p>
-        @else
-          <p>Select at least {{ minimumApps }} apps and calculate your savings to prepare an email request.</p>
-        @endif
-        <p>Available to new and existing teams. We confirm availability and start dates by email. Each app bills separately. Standard rates resume after {{ months }} months.</p>
-        <p>USD before tax. Excludes annual and custom plans, usage, credits and other promotions. Free apps such as ProjectsHQ do not count toward the minimum.</p>
+        <h3>Connect your Stacks project</h3>
+        <p>Run <code>buddy hq:connect bughq</code> in your project, or choose another supported HQ service. Select the bundle checkbox when you approve the connection.</p>
+        <p>Confirm the private link in your billing inbox within 15 minutes. One check covers all matching apps with paid monthly invoices. Your estimate never starts a subscription.</p>
+        <p>Each app bills separately. Discounts run for {{ months }} months from activation. Standard rates then resume.</p>
+        <p>USD before tax. Only active monthly Stripe plans qualify. Excludes offline licences, annual and custom plans, usage, credits and other promotions. Free apps such as ProjectsHQ do not count toward the minimum.</p>
       </div>
     </div>
   </div>
@@ -149,7 +146,7 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
   <div class="stacks-grid wrap">
     <div>
       <h2>Already wired into Stacks.</h2>
-      <p>Every HQ app runs on Stacks. To connect a service, fill in its key in your Stacks project.</p>
+      <p>Run <code>buddy hq:connect</code> for BugHQ and LogHQ. Approve each connection in your browser and Buddy writes the keys to your project. Use <code>buddy hq:status</code> to check usage.</p>
       <a class="button quiet" href="https://stacksjs.com">
         About Stacks
         <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>

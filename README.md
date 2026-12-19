@@ -7,65 +7,33 @@
 The website for [HQ Orgs](https://hqorgs.com): a directory of open source tools and
 a [monthly bundle calculator](https://hqorgs.com/#bundle) for Stacks teams.
 
-## Fulfilling a Stacks bundle
+## Activating a Stacks bundle
 
-The estimate carries no billing authority. A team requests a review at
-`hi@stacksjs.com`. Use the same review for new and existing accounts.
+Run `buddy hq:connect bughq --bundle` in the Stacks project. With older Buddy
+versions run `buddy hq:connect bughq` and select the bundle checkbox. One
+successful connection to any participating hosted provider is enough. A
+customer who has to sign in first should check the box on returning.
 
-1. Verify that the team controls a Stacks project. Check the existing verified
-   deployment in HQ.support, or confirm the Stacks dependency and have the
-   maintainer demonstrate control with a temporary review ID in the repository
-   or deployment. Never request an API key, licence key or environment file.
-2. Confirm billing authority through each account's verified contact. Check
-   that the same team owns at least two distinct paid monthly apps and has
-   no previous bundle or competing promotion. Free plans, ProjectsHQ, annual
-   and custom plans, cloud spend, wallet credit and overage are excluded.
-3. Confirm plan availability and start dates before promising a price. Use
-   the actual active Stripe subscription IDs from one account. For a separately
-   invoiced plan such as a ReportsHQ licence, verify the paid invoice yourself
-   and use its reference. Never count an estimate as a paid invoice. If a
-   product has no billing path yet, leave it out until one is arranged.
-4. Store the review in a private JSON file outside the repository. Record
-   verification evidence, the approved apps and dates in the private case.
-   Use an opaque review ID. It goes into Stripe metadata.
+The provider emails a short-lived encrypted link to the signed-in account.
+Only an explicit POST from the link checks subscriptions. Each issuer has
+a separate 32-byte random hex `HQ_BUNDLE_SECRET` shared as
+`HQ_BUNDLE_<SERVICE>` on this server. The fragment keeps the bearer proof
+out of page requests. Neither the CLI nor the calculator receives it.
 
-```json
-{
-  "review": "HQ-123",
-  "email": "owner@example.org",
-  "plans": [
-    { "app": "bughq", "plan": "pro", "subscription": "sub_example1" },
-    { "app": "statushq", "plan": "pro", "subscription": "sub_example2" },
-    { "app": "reportshq", "plan": "hobby", "invoice": "INV-123" }
-  ]
-}
-```
+Set `HQ_BUNDLE_STRIPE_KEY` in the encrypted production environment. Scope
+access to customers, subscriptions, invoices, prices and products for
+reading, coupons for creation and retrieval, and subscription item updates.
+Without live credentials the route rejects activation. Keep test data and
+keys in a sandbox. Never copy a live key into a test fixture.
 
-Use `STRIPE_SECRET_KEY` from the operator environment. Keep credentials out
-of the review and the public site. Run a preview first, then the matching
-apply command only after verification.
-
-```sh
-bun scripts/bundle.ts /private/review.json
-bun scripts/bundle.ts /private/sandbox-review.json --apply-test
-bun scripts/bundle.ts /private/review.json --apply-live
-```
-
-The command checks account email, plan identity, price, quantity, billing
-interval, mode and existing discounts. It applies a product-restricted
-20% coupon to each approved base item for 12 months from approval, with
-no proration. Eligibility is assessed at approval. Each app keeps its
-own renewal date. Check the next invoice preview for each subscription
-and apply the listed manual amounts to separate invoices for the same
-term. The command never collects payment, issues licences or emails users.
-
-Stripe updates are separate operations. After a partial failure, inspect
-the affected items and rerun the same review. Already marked items are
-skipped. Resolve conflicts before retrying. Never clear a prior discount
-or marker to make a review pass.
-
-Update `resources/data/bundle.ts` when monthly plan prices change. The
-public estimate and the billing checks use the same catalog.
+We match paid active monthly subscriptions by exact Stripe customer email
+and check the catalog in `resources/data/bundle.ts`. Use price lookup keys
+of the form `bughq_pro_monthly` or the exact product and tier name. The
+same price, currency, billing interval and single licensed unit must match.
+An ambiguous app, a free or offline plan, pending changes, usage and other
+promotions cannot qualify. Eligibility is assessed at activation. Retry a
+partial failure with the same link. Already discounted items keep their
+dates, and an expired grant cannot renew on the same subscription item.
 
 ## How the site is put together
 
