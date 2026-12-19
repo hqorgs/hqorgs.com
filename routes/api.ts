@@ -31,3 +31,24 @@ route.get('/hello', () => response.text('hello world'))
 // Launch the site with `./buddy launch`. Maintenance mode (503 page,
 // distinct cookie + state file) is the separate `./buddy down` /
 // `./buddy up` pair.
+
+// The short-lived inbox capability authorizes this POST. GETs, including mail previews,
+// cannot grant discounts. No cookies, project keys or submitted subscription IDs are used.
+route.post('/bundle/activate', async (request: any) => {
+  const reply = (status: number, data: object) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
+  const { verifiedInbox } = await import('../app/Billing/proof')
+  const inbox = verifiedInbox(request.jsonBody?.proof)
+  if (!inbox)
+    return reply(403, { error: 'invalid' })
+  const key = process.env.HQ_BUNDLE_STRIPE_KEY
+  if (!key || !/^(rk|sk)_live_/.test(key))
+    return reply(503, { error: 'unavailable' })
+  try {
+    const { default: Stripe } = await import('stripe')
+    const { fulfill } = await import('../app/Billing/bundle')
+    return reply(200, await fulfill(inbox, new Stripe(key, { maxNetworkRetries: 2 }), 'live'))
+  }
+  catch {
+    return reply(503, { error: 'retry' })
+  }
+}).skipCsrf().rateLimit(10, 'minute')

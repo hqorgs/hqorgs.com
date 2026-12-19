@@ -1,0 +1,57 @@
+@extends('default')
+@section('content')
+<script server>
+const pageTitle = 'Confirm your Stacks bundle'
+const canonicalPath = '/activate'
+</script>
+<script client>
+const pending = state(false)
+const finished = state(false)
+const message = state('')
+async function activate() {
+  if (pending() || finished())
+    return
+  pending.set(true)
+  message.set('Checking your monthly subscriptions with Stripe...')
+  try {
+    const response = await fetch('/api/bundle/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ proof: useRoute().hash.slice(1) }),
+    })
+    if (response.status === 403) {
+      message.set('This link is invalid or has expired. Run buddy hq:connect again for a new link.')
+      return
+    }
+    if (!response.ok)
+      throw new Error()
+    const result = await response.json()
+    if (!result.eligible) {
+      message.set('We could not match two eligible monthly subscriptions. Check that both use this billing email and have a paid invoice.')
+      return
+    }
+    finished.set(true)
+    message.set('Your bundle is active on ' + result.count + ' apps. Monthly base fee savings are ' + result.savings + '.')
+  }
+  catch {
+    message.set('We could not finish the check. Retry with this link within 15 minutes. Existing discounts keep their original dates.')
+  }
+  finally {
+    pending.set(false)
+  }
+}
+</script>
+<section class="section wrap">
+  <div class="section-head">
+    <p class="eyebrow">Stacks bundle</p>
+    <h1>Confirm your discount</h1>
+    <p>Check all HQ subscriptions billed to the email that received this link. With at least two eligible apps, each new discount takes 20% off the monthly base fee for 12 months from activation.</p>
+    <p>No charge today. Usage, annual plans and other promotions are excluded. Only confirm if you approved the Buddy connection.</p>
+    <div class="actions">
+      <button class="button" type="button" @click="activate()" :disabled="pending() || finished()">Check and apply discount</button>
+      <a class="button quiet" href="/#bundle">See terms</a>
+    </div>
+    <p role="status" aria-live="polite">{{ message() }}</p>
+  </div>
+</section>
+@endsection
