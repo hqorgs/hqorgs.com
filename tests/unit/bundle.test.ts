@@ -19,10 +19,12 @@ it('ignores unlisted plans, repeated choices, unsupported products and supplied 
   expect(quote.eligible).toBe(false)
 })
 
-it('includes offline licences and quotes, without counting free plans or usage', () => {
+it('estimates monthly rates for ReportsHQ and StorageHQ without counting free plans or usage', () => {
   const quote = quoteBundle({ reportshq: 'hobby', searchhq: 'free', storagehq: 'team_studio', mapshq: 'overage' })
   expect(quote.total).toBe('$54.40')
   expect(quote.options).toHaveLength(11)
+  expect(quote.options.filter(option => option.preview).map(option => option.slug)).toEqual(['infrahq', 'storagehq'])
+  expect(quoteBundle({ reportshq: 'offline', storagehq: 'team_studio' }).eligible).toBe(false)
 })
 
 it('includes fixed-price HQ.support Enterprise but excludes negotiated CommsHQ Enterprise', () => {

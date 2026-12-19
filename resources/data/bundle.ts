@@ -4,13 +4,13 @@ export const percentOff = 20
 export const months = 12
 export const minimumApps = 2
 
-function app(slug: string, name: string, prices: Record<string, number>) {
+function app(slug: string, name: string, prices: Record<string, number>, availability?: 'preview') {
   const plans = Object.entries(prices).map(([label, cents]) => ({
     key: label.toLowerCase().replaceAll(' ', '_'),
     label,
     cents,
   }))
-  return { slug, name, plans }
+  return { slug, name, plans, preview: availability === 'preview' }
 }
 
 export const catalog = [
@@ -21,8 +21,8 @@ export const catalog = [
   app('commshq', 'CommsHQ', { Creator: 2900, Business: 9900 }),
   app('supporthq', 'HQ.support', { Starter: 4900, Growth: 19900, Enterprise: 99900 }),
   app('mapshq', 'MapsHQ', { Pro: 2900, Business: 19900 }),
-  app('infrahq', 'InfraHQ', { Pro: 2900, Team: 7900, Scale: 24900 }),
-  app('storagehq', 'StorageHQ', { Pro: 1900, 'Team Studio': 5900, Scale: 19900 }),
+  app('infrahq', 'InfraHQ', { Pro: 2900, Team: 7900, Scale: 24900 }, 'preview'),
+  app('storagehq', 'StorageHQ', { Pro: 1900, 'Team Studio': 5900, Scale: 19900 }, 'preview'),
   app('searchhq', 'SearchHQ', { Hobby: 1900, Pro: 2900, Business: 9900 }),
   app('reportshq', 'ReportsHQ', { Hobby: 900, Pro: 4900 }),
 ]
@@ -34,7 +34,7 @@ function usd(cents: number): string {
 export function quoteBundle(selection: Record<string, unknown>) {
   const lines: string[] = []
   let subtotal = 0
-  const options = catalog.map(({ slug, name, plans }) => {
+  const options = catalog.map(({ slug, name, plans, preview }) => {
     const choices = plans.map(({ key, label, cents }) => {
       const selected = selection[slug] === key
       if (selected) {
@@ -43,7 +43,7 @@ export function quoteBundle(selection: Record<string, unknown>) {
       }
       return { key, title: `${label} · ${usd(cents)}`, selected }
     })
-    return { slug, name, choices }
+    return { slug, name, choices, preview }
   })
   const eligible = lines.length >= minimumApps
   const savings = eligible ? Math.round(subtotal * percentOff / 100) : 0

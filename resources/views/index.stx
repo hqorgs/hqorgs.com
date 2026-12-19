@@ -86,14 +86,18 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
     <div class="section-head">
       <p class="eyebrow">Stacks bundle</p>
       <h2 id="bundle-heading">Save {{ percentOff }}% on {{ minimumApps }} or more apps.</h2>
-      <p>Compare monthly plans below. Connect once with Buddy to check all eligible Stripe subscriptions under the same billing email.</p>
+      <p>Compare monthly fees with the 12-month discount. Plans marked Preview are estimates for services that have yet to open hosted checkout.</p>
     </div>
     <div class="bundle-grid">
       <form action="/#estimate" method="get">
         <div class="bundle-plans">
           @foreach(bundle.options as product)
             <label>
-              <span>{{ product.name }}</span>
+              @if(product.preview)
+                <span>{{ product.name }} · Preview</span>
+              @else
+                <span>{{ product.name }}</span>
+              @endif
               <select name="{{ product.slug }}">
                 <option value="">Skip</option>
                 @foreach(product.choices as choice)
@@ -123,8 +127,8 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
           <p role="status"><strong>Estimates only.</strong> Live discount activation is currently unavailable.</p>
         @endif
         <h3>Connect your Stacks project</h3>
-        <p>Run <code>buddy hq:connect bughq</code> in your project, or choose another supported HQ service. Select the bundle checkbox when you approve the connection.</p>
-        <p>Confirm the private link in your billing inbox within 15 minutes. One check covers all matching apps with paid monthly invoices. Your estimate never starts a subscription.</p>
+        <p>Run <code>buddy hq:connect bughq</code> in your Stacks project. You can also start from LogHQ, StatusHQ, AnalyticsHQ, CommsHQ, MapsHQ or ReportsHQ. Select the bundle checkbox when you approve the connection.</p>
+        <p>Confirm the private link in your billing inbox within 15 minutes. One check covers all eligible apps with paid monthly invoices under the same email. Your estimate never starts a subscription.</p>
         <p>Each app bills separately. Discounts run for {{ months }} months from activation. Standard rates then resume.</p>
         <p>USD before tax. Only active monthly Stripe plans qualify. Excludes offline licences, annual and custom plans, usage, credits and other promotions. Free apps such as ProjectsHQ do not count toward the minimum.</p>
       </div>
