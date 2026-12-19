@@ -10,7 +10,7 @@ const jsonLd = structuredData()
   <div class="hero-grid wrap">
     <div>
       <h1>One headquarters for everything you ship.</h1>
-      <p class="lede">Seven open source tools for errors, logs, uptime, analytics, audience, support and maps. Use one, or all seven.</p>
+      <p class="lede">Track errors, monitor uptime and manage your infrastructure with open source tools you can run yourself.</p>
       <div class="actions">
         <a class="button" href="#products">
           Meet the products
@@ -34,7 +34,7 @@ const jsonLd = structuredData()
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The products</p>
-      <h2>Seven tools. No bundle.</h2>
+      <h2>Choose the tools you need.</h2>
       <p>Each product does one job and has its own site, its own repository and its own account.</p>
     </div>
 
@@ -59,9 +59,11 @@ const jsonLd = structuredData()
               <a class="source" href="{{ product.repo }}">Source</a>
             </p>
           </div>
-          <figure class="shot">
-            <img src="/images/products/{{ product.slug }}.jpg" alt="{{ product.shot }}" width="1440" height="900" loading="lazy" decoding="async">
-          </figure>
+          @if(product.shot)
+            <figure class="shot">
+              <img src="/images/products/{{ product.slug }}.jpg" alt="{{ product.shot }}" width="1440" height="900" loading="lazy" decoding="async">
+            </figure>
+          @endif
         </article>
       @endforeach
     </div>
@@ -71,7 +73,7 @@ const jsonLd = structuredData()
 <section class="section" id="principles">
   <div class="wrap">
     <div class="section-head">
-      <h2>What all seven have in common.</h2>
+      <h2>What the tools have in common.</h2>
     </div>
 
     <ul class="principles">
@@ -92,7 +94,7 @@ const jsonLd = structuredData()
   <div class="stacks-grid wrap">
     <div>
       <h2>Already wired into Stacks.</h2>
-      <p>All seven are Stacks apps, and a new Stacks app is scaffolded with a key for each of them. Fill one in to connect the app.</p>
+      <p>Every HQ app runs on Stacks. To connect a service, fill in its key in your Stacks project.</p>
       <a class="button quiet" href="https://stacksjs.com">
         About Stacks
         <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>

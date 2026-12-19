@@ -414,6 +414,8 @@ p {
   .product:nth-child(5) { grid-column: span 7; }
   .product:nth-child(6) { grid-column: span 5; }
 
+  .product:nth-child(n+8) { grid-column: span 6; }
+
   /* The seventh has the row to itself, so it lies on its side. */
   .product:nth-child(7) {
     grid-column: span 12;

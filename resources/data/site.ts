@@ -1,5 +1,5 @@
 /**
- * Everything the site says about itself and about the seven products.
+ * Everything the site says about itself and about the products.
  *
  * One module, so a product's name, address and description are written once
  * and the nav, the product grid, the closing list, the footer and the JSON-LD
@@ -14,7 +14,7 @@ export const site = {
   url: 'https://hqorgs.com',
   github: 'https://github.com/hqorgs',
   title: 'HQ Orgs - Open source tools for running software in production',
-  description: 'Seven open source tools for errors, logs, uptime, analytics, audience, support and maps. Each one stands alone and runs on a server you own.',
+  description: 'Open source tools for errors, logs, uptime, analytics, campaigns, support, maps, infrastructure and storage. Each one stands alone and runs on a server you own.',
 }
 
 export interface Product {
@@ -33,7 +33,7 @@ export interface Product {
   color: string
   icon: string
   /** Screenshot alt text: what is on screen, not what the product is. */
-  shot: string
+  shot?: string
   /** Set when the whole repository is under one license a URL can name. */
   license?: string
   /** Set while the product has no public site yet: its links go to the repository. */
@@ -162,7 +162,6 @@ export const products: Product[] = [
     repo: 'https://github.com/hqorgs/infrahq',
     color: '#d97706',
     icon: 'i-hugeicons-server-stack-01',
-    shot: 'The InfraHQ home page with a live multi-cloud fleet map and spend graph',
     license: MIT,
   },
   {
@@ -176,7 +175,6 @@ export const products: Product[] = [
     repo: 'https://github.com/hqorgs/storagehq',
     color: '#0284c7',
     icon: 'i-hugeicons-folder-02',
-    shot: 'The StorageHQ home page with the live cdnhq.org query parameter studio',
     license: MIT,
   },
 ]
@@ -201,7 +199,7 @@ export const principles: Principle[] = [
   {
     icon: 'i-hugeicons-source-code',
     title: 'Open source',
-    body: 'Six are MIT licensed and HQ.support has an MIT core. Read the code, change it, and send the fix back.',
+    body: 'HQ.support has an MIT core. The other projects use the MIT license. Read the code, change it, and send the fix back.',
   },
 ]
 
@@ -217,8 +215,6 @@ export const stacksEnv: { key: string, product: string }[] = [
   { key: 'SUPPORTHQ_KEY', product: 'HQ.support' },
   { key: 'COMMSHQ_KEY', product: 'CommsHQ' },
   { key: 'MAPSHQ_KEY', product: 'MapsHQ' },
-  { key: 'INFRAHQ_KEY', product: 'InfraHQ' },
-  { key: 'STORAGEHQ_KEY', product: 'StorageHQ' },
 ]
 
 /** Organization and product markup for search engines, as one JSON-LD graph (memoised once at module load). */

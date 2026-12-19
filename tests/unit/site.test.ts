@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { labelFor, linkFor, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
+import { fannedProducts, labelFor, linkFor, principles, products, site, stacksEnv, structuredData } from '../../resources/data/site'
 
 const root = join(import.meta.dir, '../..')
 
@@ -28,8 +28,8 @@ describe('site data', () => {
     expect(products.filter(product => product.soon).map(product => product.slug)).toEqual([])
   })
 
-  it('has a screenshot on disk for every product', () => {
-    for (const product of products)
+  it('has a screenshot on disk for each advertised preview and every hero image', () => {
+    for (const product of [...products.filter(item => item.shot), ...fannedProducts])
       expect(existsSync(join(root, 'public/images/products', `${product.slug}.jpg`))).toBe(true)
   })
 
@@ -57,7 +57,7 @@ describe('copy', () => {
     const strings = [
       site.title,
       site.description,
-      ...products.flatMap(product => [product.category, product.headline, product.description, product.shot]),
+      ...products.flatMap(product => [product.category, product.headline, product.description, product.shot ?? '']),
       ...principles.flatMap(principle => [principle.title, principle.body]),
     ]
 
