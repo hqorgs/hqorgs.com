@@ -2,6 +2,7 @@ import type { CloudConfig } from '@stacksjs/types'
 import type { CloudConfig as TsCloudConfig } from '@stacksjs/ts-cloud'
 import { env } from '@stacksjs/env'
 
+const hqHost = { host: '184.197.11.148', user: 'ubuntu', sudo: true }
 const APP_SLUG = 'hqorgs'
 const APP_DOMAIN = env.APP_DOMAIN || 'hqorgs.com'
 const DATA_DIR = `/var/lib/${APP_SLUG}`
@@ -29,7 +30,7 @@ export const tsCloud: TsCloudConfig = {
   },
 
   ssh: {
-    hosts: [{ host: '184.197.11.148', user: 'ubuntu', sudo: true }],
+    hosts: [hqHost],
     hostKey: 'accept-new',
   },
 
