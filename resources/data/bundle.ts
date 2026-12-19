@@ -58,6 +58,7 @@ export function quoteBundle(selection: Record<string, unknown>) {
   return {
     options,
     eligible,
+    selection: lines.join(', '),
     subtotal: usd(subtotal),
     savings: usd(savings),
     total: usd(subtotal - savings),

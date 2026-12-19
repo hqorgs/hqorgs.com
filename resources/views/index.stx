@@ -2,7 +2,6 @@
 @section('content')
 <script server>
 import { fannedProducts as fanned, listedProducts as listed, principles, site, stacksEnvLines as envLines, structuredData } from '../data/site'
-
 import { minimumApps, months, percentOff, quoteBundle } from '../data/bundle'
 
 const jsonLd = structuredData()
@@ -63,6 +62,9 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
       </form>
       <div id="estimate" class="bundle-summary">
         <h3>Monthly estimate</h3>
+        @if(bundle.selection)
+          <p>{{ bundle.selection }}</p>
+        @endif
         <dl>
           <div><dt>Base fees</dt><dd>{{ bundle.subtotal }}</dd></div>
           <div><dt>Stacks savings</dt><dd>{{ bundle.savings }}</dd></div>
@@ -70,12 +72,12 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
         </dl>
         @if(bundle.eligible)
           <a class="button" href="{{ bundle.request }}">Request by email</a>
-          <p>Send your selection to hi@stacksjs.com with a project link and your billing email. Keep keys and credentials private.</p>
+          <p>Send the plans listed above to hi@stacksjs.com with a project link and your billing email. Keep keys and credentials private.</p>
         @else
           <p>Select at least {{ minimumApps }} apps and calculate your savings to prepare an email request.</p>
         @endif
         <p>Available to new and existing teams. We confirm availability and start dates by email. Each app bills separately. Standard rates resume after {{ months }} months.</p>
-        <p>USD before tax. Excludes annual and custom plans, usage, credits and other promotions. Free tools like ProjectsHQ can join your workflow without counting toward the minimum.</p>
+        <p>USD before tax. Excludes annual and custom plans, usage, credits and other promotions. Free apps such as ProjectsHQ do not count toward the minimum.</p>
       </div>
     </div>
   </div>
