@@ -1,4 +1,4 @@
-{{-- The bar at the top of every page: the mark, three anchors into the home
+{{-- The bar at the top of every page: the mark, anchors into the home
   page, and the way to the source. --}}
 <script server>
 import { site } from '../data/site'
@@ -13,7 +13,7 @@ import { site } from '../data/site'
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="/#products">Products</a>
-      <a href="/#principles">Principles</a>
+      <a href="/#bundle">Stacks bundle</a>
       <a href="/#stacks">Stacks</a>
     </nav>
     <a class="button quiet small" href="{{ site.github }}">

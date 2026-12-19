@@ -3,7 +3,10 @@
 <script server>
 import { fannedProducts as fanned, listedProducts as listed, principles, site, stacksEnvLines as envLines, structuredData } from '../data/site'
 
+import { minimumApps, months, percentOff, quoteBundle } from '../data/bundle'
+
 const jsonLd = structuredData()
+const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
 </script>
 
 <section class="hero">
@@ -16,7 +19,7 @@ const jsonLd = structuredData()
           Meet the products
           <span class="i-hugeicons-arrow-down-01 icon" aria-hidden="true"></span>
         </a>
-        <a class="button quiet" href="{{ site.github }}">Browse the source</a>
+        <a class="button quiet" href="#bundle">Build a Stacks bundle</a>
       </div>
     </div>
 
@@ -26,6 +29,54 @@ const jsonLd = structuredData()
           <img src="/images/products/{{ product.slug }}.jpg" alt="" width="1440" height="900" fetchpriority="high">
         </figure>
       @endforeach
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bundle" aria-labelledby="bundle-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Stacks bundle</p>
+      <h2 id="bundle-heading">Save {{ percentOff }}% on {{ minimumApps }} or more apps.</h2>
+      <p>Use Stacks for your project? Choose a monthly plan for each app your team needs. Once we verify your project and billing accounts, you get {{ percentOff }}% off each base fee for {{ months }} months.</p>
+    </div>
+    <div class="bundle-grid">
+      <form action="/#estimate" method="get">
+        <div class="bundle-plans">
+          @foreach(bundle.options as product)
+            <label>
+              <span>{{ product.name }}</span>
+              <select name="{{ product.slug }}">
+                <option value="">Skip</option>
+                @foreach(product.choices as choice)
+                  @if(choice.selected)
+                    <option value="{{ choice.key }}" selected>{{ choice.title }}</option>
+                  @else
+                    <option value="{{ choice.key }}">{{ choice.title }}</option>
+                  @endif
+                @endforeach
+              </select>
+            </label>
+          @endforeach
+        </div>
+        <button class="button" type="submit">Calculate savings</button>
+      </form>
+      <div id="estimate" class="bundle-summary">
+        <h3>Monthly estimate</h3>
+        <dl>
+          <div><dt>Base fees</dt><dd>{{ bundle.subtotal }}</dd></div>
+          <div><dt>Stacks savings</dt><dd>{{ bundle.savings }}</dd></div>
+          <div><dt>After discount</dt><dd>{{ bundle.total }}</dd></div>
+        </dl>
+        @if(bundle.eligible)
+          <a class="button" href="{{ bundle.request }}">Request by email</a>
+          <p>Send your selection to hi@stacksjs.com with a project link and your billing email. Keep keys and credentials private.</p>
+        @else
+          <p>Select at least {{ minimumApps }} apps and calculate your savings to prepare an email request.</p>
+        @endif
+        <p>Available to new and existing teams. We confirm availability and start dates by email. Each app bills separately. Standard rates resume after {{ months }} months.</p>
+        <p>USD before tax. Excludes annual and custom plans, usage, credits and other promotions. Free tools like ProjectsHQ can join your workflow without counting toward the minimum.</p>
+      </div>
     </div>
   </div>
 </section>

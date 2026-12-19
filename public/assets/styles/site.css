@@ -819,3 +819,77 @@ p {
     transition: none;
   }
 }
+
+/* Stacks bundle */
+#bundle, #estimate {
+  scroll-margin-top: 4rem;
+}
+
+.bundle-grid, .bundle-plans {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.bundle-plans {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.bundle-plans label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.bundle-plans select {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.7rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  font: 400 1rem var(--sans);
+}
+
+.bundle-grid button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.bundle-summary {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.bundle-summary dl {
+  margin-block: 1rem 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bundle-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.45rem;
+}
+
+.bundle-summary dl div:last-child {
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+
+.bundle-summary p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 940px) {
+  .bundle-grid {
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+  }
+}
