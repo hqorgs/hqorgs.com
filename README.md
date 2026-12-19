@@ -4,9 +4,68 @@
 
 # hqorgs.com
 
-The website for [HQ Orgs](https://hqorgs.com): one page that introduces the seven
-products in the [hqorgs](https://github.com/hqorgs) organization: BugHQ, LogHQ,
-StatusHQ, AnalyticsHQ, CommsHQ, HQ.support and MapsHQ. A [Stacks](https://stacksjs.com) application.
+The website for [HQ Orgs](https://hqorgs.com): a directory of open source tools and
+a [monthly bundle calculator](https://hqorgs.com/#bundle) for Stacks teams.
+
+## Fulfilling a Stacks bundle
+
+The estimate carries no billing authority. A team requests a review at
+`hi@stacksjs.com`. Use the same review for new and existing accounts.
+
+1. Verify that the team controls a Stacks project. Check the existing verified
+   deployment in HQ.support, or confirm the Stacks dependency and have the
+   maintainer demonstrate control with a temporary review ID in the repository
+   or deployment. Never request an API key, licence key or environment file.
+2. Confirm billing authority through each account's verified contact. Check
+   that the same team owns at least two distinct paid monthly apps and has
+   no previous bundle or competing promotion. Free plans, ProjectsHQ, annual
+   and custom plans, cloud spend, wallet credit and overage are excluded.
+3. Confirm plan availability and start dates before promising a price. Use
+   the actual active Stripe subscription IDs from one account. For a separately
+   invoiced plan such as a ReportsHQ licence, verify the paid invoice yourself
+   and use its reference. Never count an estimate as a paid invoice. If a
+   product has no billing path yet, leave it out until one is arranged.
+4. Store the review in a private JSON file outside the repository. Record
+   verification evidence, the approved apps and dates in the private case.
+   Use an opaque review ID. It goes into Stripe metadata.
+
+```json
+{
+  "review": "HQ-123",
+  "email": "owner@example.org",
+  "plans": [
+    { "app": "bughq", "plan": "pro", "subscription": "sub_example1" },
+    { "app": "statushq", "plan": "pro", "subscription": "sub_example2" },
+    { "app": "reportshq", "plan": "hobby", "invoice": "INV-123" }
+  ]
+}
+```
+
+Use `STRIPE_SECRET_KEY` from the operator environment. Keep credentials out
+of the review and the public site. Run a preview first, then the matching
+apply command only after verification.
+
+```sh
+bun scripts/bundle.ts /private/review.json
+bun scripts/bundle.ts /private/sandbox-review.json --apply-test
+bun scripts/bundle.ts /private/review.json --apply-live
+```
+
+The command checks account email, plan identity, price, quantity, billing
+interval, mode and existing discounts. It applies a product-restricted
+20% coupon to each approved base item for 12 months from approval, with
+no proration. Eligibility is assessed at approval. Each app keeps its
+own renewal date. Check the next invoice preview for each subscription
+and apply the listed manual amounts to separate invoices for the same
+term. The command never collects payment, issues licences or emails users.
+
+Stripe updates are separate operations. After a partial failure, inspect
+the affected items and rerun the same review. Already marked items are
+skipped. Resolve conflicts before retrying. Never clear a prior discount
+or marker to make a review pass.
+
+Update `resources/data/bundle.ts` when monthly plan prices change. The
+public estimate and the billing checks use the same catalog.
 
 ## How the site is put together
 
