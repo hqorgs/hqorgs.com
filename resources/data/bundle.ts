@@ -51,6 +51,8 @@ export function quoteBundle(selection: Record<string, unknown>) {
     options,
     eligible,
     selection: lines.join(', '),
+    count: lines.length,
+    firstYearSavings: usd(savings * months),
     subtotal: usd(subtotal),
     savings: usd(savings),
     total: usd(subtotal - savings),

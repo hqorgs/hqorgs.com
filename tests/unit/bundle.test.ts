@@ -7,6 +7,8 @@ describe('Stacks monthly bundle', () => {
     expect(quote.subtotal).toBe('$28.00')
     expect(quote.savings).toBe('$5.60')
     expect(quote.total).toBe('$22.40')
+    expect(quote.count).toBe(2)
+    expect(quote.firstYearSavings).toBe('$67.20')
     expect(quote.selection).toContain('BugHQ Pro')
     expect(quote.selection).toContain('StatusHQ Pro')
   })
@@ -17,6 +19,8 @@ it('ignores unlisted plans, repeated choices, unsupported products and supplied 
   expect(quote.total).toBe('$19.00')
   expect(quote.savings).toBe('$0.00')
   expect(quote.eligible).toBe(false)
+  expect(quote.count).toBe(1)
+  expect(quote.firstYearSavings).toBe('$0.00')
 })
 
 it('estimates monthly rates for ReportsHQ and StorageHQ without counting free plans or usage', () => {

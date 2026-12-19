@@ -8,6 +8,10 @@ import { minimumApps, months, percentOff, quoteBundle } from '../data/bundle'
 const available = billingMode() === 'live'
 const jsonLd = structuredData()
 const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
+const planFields = bundle.options.map(option => ({
+  ...option,
+  icon: listed.find(product => product.name === option.name)?.icon,
+}))
 </script>
 
 <section class="hero">
@@ -84,52 +88,77 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
     <div class="section-head">
       <p class="eyebrow">Stacks bundle</p>
       <h2 id="bundle-heading">Save {{ percentOff }}% on {{ minimumApps }} or more apps.</h2>
-      <p>Compare monthly fees with the 12-month discount. Plans marked Preview are estimates for services that have yet to open hosted checkout.</p>
+      <p id="plan-help">Choose your monthly plans to see what you’d save over {{ months }} months. Preview prices are estimates for upcoming hosted plans.</p>
     </div>
     <div class="bundle-grid">
-      <form action="/#estimate" method="get">
+      <form action="/#estimate" method="get" aria-label="Monthly plans" aria-describedby="plan-help">
         <div class="bundle-plans">
-          @foreach(bundle.options as product)
+          @foreach(planFields as product)
             <label>
-              @if(product.preview)
-                <span>{{ product.name }} · Preview</span>
-              @else
-                <span>{{ product.name }}</span>
-              @endif
-              <select name="{{ product.slug }}">
-                <option value="">Skip</option>
-                @foreach(product.choices as choice)
-                  @if(choice.selected)
-                    <option value="{{ choice.key }}" selected>{{ choice.title }}</option>
-                  @else
-                    <option value="{{ choice.key }}">{{ choice.title }}</option>
-                  @endif
-                @endforeach
-              </select>
+              <span class="plan-name">
+                <span class="{{ product.icon }} icon" aria-hidden="true"></span>
+                {{ product.name }}
+                @if(product.preview)
+                  <span class="preview-label">Preview</span>
+                @endif
+              </span>
+              <span class="plan-field">
+                <select name="{{ product.slug }}">
+                  <option value="">Skip</option>
+                  @foreach(product.choices as choice)
+                    @if(choice.selected)
+                      <option value="{{ choice.key }}" selected>{{ choice.title }}</option>
+                    @else
+                      <option value="{{ choice.key }}">{{ choice.title }}</option>
+                    @endif
+                  @endforeach
+                </select>
+              </span>
             </label>
           @endforeach
         </div>
-        <button class="button" type="submit">Calculate savings</button>
+        <div class="plan-actions">
+          <button class="button" type="submit">Calculate savings <span class="i-hugeicons-arrow-right-01 icon" aria-hidden="true"></span></button>
+          @if(bundle.selection)
+            <a href="/#bundle">Clear all</a>
+          @else
+            <button type="reset">Clear all</button>
+          @endif
+        </div>
       </form>
-      <div id="estimate" class="bundle-summary">
-        <h3>Monthly estimate</h3>
+      <section id="estimate" class="bundle-summary" tabindex="-1" aria-labelledby="estimate-heading">
+        <h3 id="estimate-heading">Monthly estimate</h3>
         @if(bundle.selection)
           <p>{{ bundle.selection }}</p>
         @endif
         <dl>
           <div><dt>Base fees</dt><dd>{{ bundle.subtotal }}</dd></div>
           <div><dt>Stacks savings</dt><dd>{{ bundle.savings }}</dd></div>
-          <div><dt>After discount</dt><dd>{{ bundle.total }}</dd></div>
+          <div><dt>Monthly total</dt><dd>{{ bundle.total }}</dd></div>
         </dl>
+        @if(bundle.eligible)
+          <p class="estimate-note">Save <strong>{{ bundle.firstYearSavings }}</strong> over {{ months }} months at these rates.</p>
+        @elseif(bundle.count)
+          <p class="estimate-note">Choose one more app to qualify for {{ percentOff }}% off.</p>
+        @else
+          <p class="estimate-note">Select at least {{ minimumApps }} apps or <a href="/?bughq=pro&amp;statushq=pro#bundle">try BugHQ and StatusHQ</a>.</p>
+        @endif
         @if(!available)
           <p role="status"><strong>Estimates only.</strong> Live discount activation is currently unavailable.</p>
         @endif
-        <h3>Connect your Stacks project</h3>
-        <p>Run <code>buddy hq:connect bughq</code> in your Stacks project. You can also start from LogHQ, StatusHQ, AnalyticsHQ, CommsHQ, MapsHQ or ReportsHQ. Select the bundle checkbox when you approve the connection.</p>
-        <p>Confirm the private link in your billing inbox within 15 minutes. One check covers all eligible apps with paid monthly invoices under the same email. Your estimate never starts a subscription.</p>
-        <p>Each app bills separately. Discounts run for {{ months }} months from activation. Standard rates then resume.</p>
-        <p>USD before tax. Only active monthly Stripe plans qualify. Excludes offline licences, annual and custom plans, usage, credits and other promotions. Free apps such as ProjectsHQ do not count toward the minimum.</p>
-      </div>
+        <div class="connect-guide">
+          <h3>Activate with Buddy</h3>
+          <p>Run this in your Stacks project and select the bundle option when you approve the connection.</p>
+          <code>buddy hq:connect bughq</code>
+          <p>Confirm the link in your billing inbox within 15 minutes. Buddy checks all eligible subscriptions under that email.</p>
+          <details>
+            <summary>Which plans qualify?</summary>
+            <p>Only paid monthly Stripe subscriptions count. Each app bills separately in USD before tax. The discount ends after {{ months }} months and standard rates resume.</p>
+            <p>Annual and custom plans, offline licences, usage, credits, other promotions and free apps such as ProjectsHQ are excluded.</p>
+            <p>You can also connect through LogHQ, StatusHQ, AnalyticsHQ, CommsHQ, MapsHQ or ReportsHQ.</p>
+          </details>
+        </div>
+      </section>
     </div>
   </div>
 </section>
