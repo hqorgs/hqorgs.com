@@ -60,8 +60,10 @@
     "@stacksjs/actions": "^0.75.832",
     "@stacksjs/env": "^0.75.832",
     "@stacksjs/path": "^0.75.832",
+    "@stacksjs/payments": "0.75.832",
     "@stacksjs/stx": "0.2.1012",
-    "stacks": "^0.75.832"
+    "stacks": "^0.75.832",
+    "stripe": "23.2.0"
   },
   "workspaces": [
     "storage/framework",

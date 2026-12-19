@@ -1,96 +1,81 @@
 import { expect, it } from 'bun:test'
-import { fulfill } from '../../scripts/bundle'
+import { fulfill } from '../../app/Billing/bundle'
+import { catalog } from '../../resources/data/bundle'
 
-const claim = {
-  review: 'HQ-42',
-  email: 'team@example.org',
-  plans: [
-    { app: 'bughq', plan: 'pro', subscription: 'sub_bug' },
-    { app: 'statushq', plan: 'pro', subscription: 'sub_status' },
-  ],
-}
+const email = 'team@example.org'
 
 function fixture() {
   const writes: string[] = []
-  const status = {
-    id: 'si_status', discounts: [] as string[], metadata: {}, quantity: 1,
-    price: {
-      product: { id: 'prod_status', name: 'Status Pro' }, currency: 'usd', unit_amount: 900,
+  const subscriptions = catalog.map(({ name, plans }, index) => {
+    const plan = plans[0]!
+    const price = {
+      currency: 'usd', unit_amount: plan.cents, product: { id: `prod_${index}`, name: `${name} ${plan.label}` },
       recurring: { interval: 'month', interval_count: 1, usage_type: 'licensed' },
-    },
-  }
-  const bug = {
-    ...status, id: 'si_bug', discounts: [],
-    price: { ...status.price, product: { id: 'prod_bug', name: 'bughq Pro' }, unit_amount: 1900, lookup_key: 'bughq_pro_monthly' },
-  }
+    }
+    const item = { id: `si_${index}`, price, quantity: 1, metadata: { stacks_bundle: '' }, discounts: [] as unknown[] }
+    return {
+      id: `sub_${index}`, status: 'active', customer: { email }, livemode: false, discounts: [] as string[],
+      latest_invoice: { status: 'paid', amount_paid: plan.cents, collection_method: 'charge_automatically' },
+      items: { data: [item] },
+    }
+  })
   const api = {
+    customers: { list: async () => ({ data: [{ id: 'cus_team' }] }) },
     subscriptions: {
-      retrieve: async (id: string) => ({
-        id, livemode: false, customer: { email: claim.email }, status: 'active', discounts: [],
-        items: { data: [id === 'sub_bug' ? bug : status] },
-      }),
+      list: async () => ({ data: subscriptions }),
+      retrieve: async (id: string) => subscriptions.find(s => s.id === id),
     },
     coupons: {
-      retrieve: async () => { throw Object.assign(new Error('No such coupon'), { code: 'resource_missing' }) },
-      create: async (params: { id: string }) => {
-        writes.push(params.id)
-        return { ...params, valid: true }
+      retrieve: async () => { throw Object.assign(new Error('Missing'), { code: 'resource_missing' }) },
+      create: async (params: any) => {
+        expect(params.percent_off).toBe(20)
+        expect(params.duration_in_months).toBe(12)
+        expect(params.applies_to.products).toEqual([params.id.slice('hq_stacks_v1_'.length)])
+        return params
       },
     },
     subscriptionItems: {
-      update: async (id: string) => { writes.push(id) },
+      update: async (id: string, params: any) => {
+        expect(params.proration_behavior).toBe('none')
+        const item = subscriptions.flatMap(s => s.items.data).find(i => i.id === id)!
+        item.discounts.push({ source: params.discounts[0] })
+        item.metadata = params.metadata
+        writes.push(id)
+      },
     },
   }
-  return { api: api as unknown as Parameters<typeof fulfill>[1], writes, status }
+  return { api: api as unknown as Parameters<typeof fulfill>[1], writes, subscriptions }
 }
 
-it('validates all subscriptions before any writes and previews by default', async () => {
-  const { api, status, writes } = fixture()
-  await fulfill(claim, api)
-  expect(writes).toEqual([])
-  status.discounts.push('di_other')
-  await expect(fulfill(claim, api, 'test')).rejects.toThrow()
+it('discovers every monthly base and can resume without extending the grant', async () => {
+  const { api, writes, subscriptions } = fixture()
+  expect(await fulfill(email, api, 'test')).toMatchObject({ count: 11, applied: 11, total: '$199.20' })
+  expect(await fulfill(email, api, 'test')).toMatchObject({ applied: 0 })
+  subscriptions[0]!.items.data[0]!.discounts = []
+  expect(await fulfill(email, api, 'test')).toMatchObject({ applied: 0, count: 10 })
+  expect(writes).toHaveLength(11)
+})
+
+it('skips foreign owners, nonmonthly, unpaid, competing, changed, duplicated and metered plans', async () => {
+  const { api, writes, subscriptions: subs } = fixture()
+  subs[0]!.customer.email = 'other@example.org'
+  subs[1]!.items.data[0]!.price.recurring.interval = 'year'
+  subs[2]!.latest_invoice.amount_paid = 0
+  subs[3]!.discounts.push('other')
+  subs[4]!.items.data[0]!.price.unit_amount++
+  subs[5]!.items.data[0]!.price.recurring.usage_type = 'metered'
+  subs.push({ ...subs[6]!, id: 'duplicate' })
+  subs[7]!.status = 'past_due'
+  subs[8]!.items.data[0]!.quantity = 2
+  subs[9]!.items.data[0]!.discounts.push('other')
+  expect(await fulfill(email, api, 'test')).toEqual({ eligible: false })
   expect(writes).toEqual([])
 })
 
-it('restricts coupons to the two base products and targets only their items', async () => {
+it('never mixes modes or uses a conflicting coupon', async () => {
   const { api, writes } = fixture()
-  const result = await fulfill(claim, api, 'test')
-  expect(writes).toEqual(['hq_stacks_v1_prod_bug', 'si_bug', 'hq_stacks_v1_prod_status', 'si_status'])
-  expect(result.total).toBe('$22.40')
-})
-
-it('rejects mismatched owners, duplicate apps and live mode with test data', async () => {
-  const { api, writes } = fixture()
-  await expect(fulfill({ ...claim, email: 'another@example.org' }, api, 'test')).rejects.toThrow()
-  await expect(fulfill({ ...claim, plans: [...claim.plans, claim.plans[0]!] }, api, 'test')).rejects.toThrow()
-  await expect(fulfill(claim, api, 'live')).rejects.toThrow()
-  expect(writes).toEqual([])
-})
-
-it('does not replace a discount on retry or reset the duration after expiry', async () => {
-  const { api, status, writes } = fixture()
-  status.metadata = { stacks_bundle: claim.review }
-  status.discounts.push('di_previous')
-  expect((await fulfill(claim, api, 'test')).stripeItems).toBe(1)
-  expect(writes).not.toContain('si_status')
-  status.discounts = []
-  await expect(fulfill(claim, api, 'test')).rejects.toThrow()
-})
-
-it('lists separately invoiced licences for manual fulfillment', async () => {
-  const { api } = fixture()
-  const result = await fulfill({ ...claim, plans: [claim.plans[0]!, { app: 'reportshq', plan: 'hobby', invoice: 'INV-123' }] }, api)
-  expect(result.manual).toEqual(['ReportsHQ Hobby: 720 USD cents/month'])
-  expect(result.stripeItems).toBe(1)
-})
-
-it('fails closed on an altered catalog price or an incompatible Stripe coupon', async () => {
-  const { api, status, writes } = fixture()
-  status.price.unit_amount = 901
-  await expect(fulfill(claim, api, 'test')).rejects.toThrow('Unexpected Stripe product')
-  status.price.unit_amount = 900
+  expect(await fulfill(email, api, 'live')).toEqual({ eligible: false })
   Object.assign(api.coupons, { retrieve: async () => ({ valid: true, percent_off: 99 }) })
-  await expect(fulfill(claim, api, 'test')).rejects.toThrow('Coupon conflict')
+  await expect(fulfill(email, api, 'test')).rejects.toThrow('Coupon conflict')
   expect(writes).toEqual([])
 })
