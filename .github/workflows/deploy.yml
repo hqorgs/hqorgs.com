@@ -130,6 +130,17 @@ jobs:
         if: steps.check.outputs.configured == 'true'
         run: bun install --frozen-lockfile
 
+      - name: Verify live Stripe prices and coupon scopes before release
+        if: steps.check.outputs.configured == 'true' && (github.event.inputs.environment || 'production') == 'production'
+        timeout-minutes: 3
+        env:
+          DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
+        run: |
+          # Keep it possible to deploy with activation intentionally disabled.
+          if grep -q '^HQ_BUNDLE_STRIPE_KEY=.' .env.production; then
+            bun --no-env-file scripts/check-live-catalog.ts
+          fi
+
       - name: Deploy
         id: deploy
         if: steps.check.outputs.configured == 'true'
