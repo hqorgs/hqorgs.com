@@ -13,8 +13,8 @@ export const site = {
   host: 'hqorgs.com',
   url: 'https://hqorgs.com',
   github: 'https://github.com/hqorgs',
-  title: 'HQ Orgs - Open source tools for running software in production',
-  description: 'Open source tools for errors, logs, uptime, analytics, campaigns, support, maps, infrastructure and storage. Each one stands alone and runs on a server you own.',
+  title: 'HQ Orgs - Tools for building and running software',
+  description: 'Explore 12 tools for project planning, monitoring, analytics, reporting, search, campaigns, support and infrastructure. Compare monthly Stacks bundle savings.',
 }
 
 export interface Product {
@@ -153,6 +153,7 @@ export const products: Product[] = [
   },
   {
     slug: 'infrahq',
+    soon: true,
     name: 'InfraHQ',
     category: 'Multi-cloud monitoring',
     headline: 'Monitor AWS, Google Cloud, and Hetzner from one fast UI.',
@@ -166,16 +167,53 @@ export const products: Product[] = [
   },
   {
     slug: 'storagehq',
+    soon: true,
     name: 'StorageHQ',
     category: 'Buckets and media CDN',
-    headline: 'Every cloud bucket in one media-first console, with instant cdnhq.org transform URLs.',
-    description: 'Unifies AWS S3, Google Cloud Storage, Hetzner Object Storage, Cloudflare R2, and Backblaze B2 with zero-ffmpeg on-the-fly media APIs on cdnhq.org.',
+    headline: 'Manage storage and deliver media.',
+    description: 'Browse buckets across S3, Google Cloud, Hetzner, R2 and Backblaze B2. Transform images and video through cdnhq.org.',
     host: 'storagehq.org',
     url: 'https://storagehq.org',
     repo: 'https://github.com/hqorgs/storagehq',
     color: '#0284c7',
     icon: 'i-hugeicons-folder-02',
     license: MIT,
+  },
+  {
+    slug: 'searchhq',
+    name: 'SearchHQ',
+    category: 'Search infrastructure',
+    headline: 'Run search in your cloud.',
+    description: 'Provision a search cluster and query it directly with your existing Typesense or Meilisearch client.',
+    host: 'searchhq.org',
+    url: 'https://searchhq.org',
+    repo: 'https://github.com/hqorgs/searchhq',
+    color: '#7c3aed',
+    icon: 'i-hugeicons-search-01',
+  },
+  {
+    slug: 'reportshq',
+    name: 'ReportsHQ',
+    category: 'Embedded reporting',
+    headline: 'Build reports inside your app.',
+    description: 'Choose which models and columns to expose, then render charts and export rows directly from your database in Stacks or Laravel.',
+    host: 'reportshq.org',
+    url: 'https://reportshq.org',
+    repo: 'https://github.com/stacksjs/reportshq',
+    color: '#0369a1',
+    icon: 'i-hugeicons-chart-bar-line',
+  },
+  {
+    slug: 'projectshq',
+    name: 'ProjectsHQ',
+    category: 'Project planning',
+    headline: 'Plan work alongside GitHub Issues.',
+    description: 'Organize work on Kanban boards, plan sprints and map milestones on a timeline. Sync changes with GitHub in both directions.',
+    host: 'projectshq.org',
+    url: 'https://projectshq.org',
+    repo: 'https://github.com/hqorgs/projectshq',
+    color: '#0f766e',
+    icon: 'i-hugeicons-task-01',
   },
 ]
 
@@ -198,8 +236,8 @@ export const principles: Principle[] = [
   },
   {
     icon: 'i-hugeicons-source-code',
-    title: 'Open source',
-    body: 'HQ.support has an MIT core. The other projects use the MIT license. Read the code, change it, and send the fix back.',
+    title: 'Source and licensing',
+    body: 'Follow each source link for licensing and contributions. HQ.support has an MIT core, and ReportsHQ offers offline licences.',
   },
 ]
 

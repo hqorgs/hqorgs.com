@@ -1,3 +1,4 @@
+import { catalog } from '../../resources/data/bundle'
 import { describe, expect, it } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -6,17 +7,24 @@ import { fannedProducts, labelFor, linkFor, principles, products, site, stacksEn
 const root = join(import.meta.dir, '../..')
 
 describe('site data', () => {
-  it('lists each product once, under the hqorgs organization', () => {
+  it('lists each product once, with its source repository', () => {
     expect(new Set(products.map(product => product.slug)).size).toBe(products.length)
 
     for (const product of products) {
       expect(product.url).toBe(`https://${product.host}`)
       // The repository is named after the product, which for HQ.support is
       // its domain, so only the organization is fixed.
-      expect(product.repo).toMatch(new RegExp(`^${site.github}/[a-z.]+$`))
+      if (product.slug === 'reportshq')
+        expect(product.repo).toBe('https://github.com/stacksjs/reportshq')
+      else
+        expect(product.repo).toMatch(new RegExp(`^${site.github}/[a-z.]+$`))
       expect(product.color).toMatch(/^#[0-9a-f]{6}$/)
       expect(product.icon).toMatch(/^i-hugeicons-/)
     }
+  })
+
+  it('covers the full plan catalog and the free project manager', () => {
+    expect(products.map(p => p.name).sort()).toEqual([...catalog.map(p => p.name), 'ProjectsHQ'].sort())
   })
 
   it('sends a product with no site yet to its repository', () => {
@@ -25,7 +33,7 @@ describe('site data', () => {
       expect(labelFor(product)).toBe(product.soon ? 'In development' : product.host)
     }
 
-    expect(products.filter(product => product.soon).map(product => product.slug)).toEqual([])
+    expect(products.filter(product => product.soon).map(product => product.slug)).toEqual(['infrahq', 'storagehq'])
   })
 
   it('has a screenshot on disk for each advertised preview and every hero image', () => {

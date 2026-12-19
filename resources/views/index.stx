@@ -15,7 +15,7 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
       <p class="lede">Track errors, monitor uptime and manage your infrastructure with open source tools you can run yourself.</p>
       <div class="actions">
         <a class="button" href="#products">
-          Meet the products
+          Explore 12 products
           <span class="i-hugeicons-arrow-down-01 icon" aria-hidden="true"></span>
         </a>
         <a class="button quiet" href="#bundle">Build a Stacks bundle</a>
@@ -27,6 +27,48 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
         <figure>
           <img src="/images/products/{{ product.slug }}.jpg" alt="" width="1440" height="900" fetchpriority="high">
         </figure>
+      @endforeach
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The products</p>
+      <h2>Choose the tools you need.</h2>
+      <p>Browse all 12 tools or <a href="#bundle">compare monthly plans</a> for your Stacks project.</p>
+    </div>
+
+    <div class="products">
+      @foreach(listed as product)
+        <article class="product" style="--brand: {{ product.color }}">
+          <div class="product-body">
+            <div class="product-top">
+              <span class="tile"><span class="{{ product.icon }}" aria-hidden="true"></span></span>
+              <div>
+                <h3>{{ product.name }}</h3>
+                <p class="category">{{ product.category }}</p>
+              </div>
+            </div>
+            <p class="headline">{{ product.headline }}</p>
+            <p class="description">{{ product.description }}</p>
+            <p class="product-links">
+              <a class="primary" href="{{ product.href }}">
+                {{ product.label }}
+                <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
+              </a>
+              @if(!product.soon)
+                <a class="source" href="{{ product.repo }}">Source</a>
+              @endif
+            </p>
+          </div>
+          @if(product.shot)
+            <figure class="shot">
+              <img src="/images/products/{{ product.slug }}.jpg" alt="{{ product.shot }}" width="1440" height="900" loading="lazy" decoding="async">
+            </figure>
+          @endif
+        </article>
       @endforeach
     </div>
   </div>
@@ -79,46 +121,6 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
         <p>Available to new and existing teams. We confirm availability and start dates by email. Each app bills separately. Standard rates resume after {{ months }} months.</p>
         <p>USD before tax. Excludes annual and custom plans, usage, credits and other promotions. Free apps such as ProjectsHQ do not count toward the minimum.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">The products</p>
-      <h2>Choose the tools you need.</h2>
-      <p>Each product does one job and has its own site, its own repository and its own account.</p>
-    </div>
-
-    <div class="products">
-      @foreach(listed as product)
-        <article class="product" style="--brand: {{ product.color }}">
-          <div class="product-body">
-            <div class="product-top">
-              <span class="tile"><span class="{{ product.icon }}" aria-hidden="true"></span></span>
-              <div>
-                <h3>{{ product.name }}</h3>
-                <p class="category">{{ product.category }}</p>
-              </div>
-            </div>
-            <p class="headline">{{ product.headline }}</p>
-            <p class="description">{{ product.description }}</p>
-            <p class="product-links">
-              <a class="primary" href="{{ product.href }}">
-                {{ product.label }}
-                <span class="i-hugeicons-arrow-up-right-01 icon" aria-hidden="true"></span>
-              </a>
-              <a class="source" href="{{ product.repo }}">Source</a>
-            </p>
-          </div>
-          @if(product.shot)
-            <figure class="shot">
-              <img src="/images/products/{{ product.slug }}.jpg" alt="{{ product.shot }}" width="1440" height="900" loading="lazy" decoding="async">
-            </figure>
-          @endif
-        </article>
-      @endforeach
     </div>
   </div>
 </section>
