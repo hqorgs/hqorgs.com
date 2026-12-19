@@ -1,6 +1,6 @@
 # HQ Orgs
 
-> HQ Orgs is the home of seven open source tools for running software in production: BugHQ, LogHQ, StatusHQ, AnalyticsHQ, CommsHQ, HQ.support and MapsHQ. Each product stands alone with its own site, repository and accounts. Six are MIT licensed and HQ.support has an MIT core. MapsHQ is still in development. All are self-hostable and built on the Stacks framework.
+> Explore twelve independent tools built on Stacks. Each project documents its own licensing and hosting options.
 
 ## Products
 
@@ -10,9 +10,19 @@
 - [AnalyticsHQ](https://analyticshq.org): Privacy-first web analytics stored in Postgres.
 - [CommsHQ](https://commshq.org): Email and SMS campaigns, automation, publishing and commerce marketing for creators.
 - [HQ.support](https://hq.support): Customer support with a shared inbox, an embeddable messenger, tickets and grounded knowledge.
-- [MapsHQ](https://github.com/hqorgs/mapshq): Address typeahead and geocoding for North America and Europe, built on open address data. In development.
+- [MapsHQ](https://mapshq.org) provides address search and geocoding.
+- [InfraHQ](https://github.com/hqorgs/infrahq) tracks infrastructure, costs and security findings across clouds.
+- [StorageHQ](https://github.com/hqorgs/storagehq) manages object storage and media delivery.
+- [SearchHQ](https://searchhq.org) provisions and manages search clusters.
+- [ReportsHQ](https://reportshq.org) embeds reporting in Stacks and Laravel applications.
+- [ProjectsHQ](https://projectshq.org) provides free planning boards and GitHub issue synchronization.
+
+## Stacks bundle
+
+The [monthly calculator](https://hqorgs.com/#bundle) estimates 20% off eligible monthly base fees for 12 months. The estimate does not change billing. Activation requires a Buddy connection, billing inbox confirmation and at least two distinct eligible Stripe subscriptions.
 
 ## Source
 
-- [GitHub organization](https://github.com/hqorgs): Every product's repository.
-- [Stacks](https://stacksjs.com): The framework all seven are built on.
+- [HQ Orgs on GitHub](https://github.com/hqorgs)
+- [ReportsHQ on GitHub](https://github.com/stacksjs/reportshq)
+- [Stacks](https://stacksjs.com)
