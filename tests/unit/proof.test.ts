@@ -14,3 +14,14 @@ it('authenticates the issuer, body and 15-minute validity window', () => {
   expect(verifiedInbox(proof, env, 901000)).toBeUndefined()
   expect(verifiedInbox('team@example.org', env, 1001)).toBeUndefined()
 })
+
+it('requires a matching Stripe environment even for genuine links', async () => {
+  const { billingMode } = await import('../../app/Billing/mode')
+  const sandbox = { HQ_BUNDLE_STRIPE_KEY: 'sk_test_example' }
+  const production = { HQ_BUNDLE_STRIPE_KEY: 'rk_live_example' }
+  expect(billingMode({ ...sandbox, APP_ENV: 'development' })).toBe('test')
+  expect(billingMode({ ...sandbox, APP_ENV: 'production' })).toBeUndefined()
+  expect(billingMode({ ...production, APP_ENV: 'development' })).toBeUndefined()
+  expect(billingMode({ ...production, APP_ENV: 'production' })).toBe('live')
+  expect(billingMode({ APP_ENV: 'production' })).toBeUndefined()
+})

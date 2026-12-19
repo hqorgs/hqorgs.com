@@ -41,12 +41,14 @@ route.post('/bundle/activate', async (request: any) => {
   if (!inbox)
     return reply(403, { error: 'invalid' })
   const key = process.env.HQ_BUNDLE_STRIPE_KEY
-  if (!key || !/^(rk|sk)_live_/.test(key))
+  const { billingMode } = await import('../app/Billing/mode')
+  const mode = billingMode()
+  if (!key || !mode)
     return reply(503, { error: 'unavailable' })
   try {
     const { default: Stripe } = await import('stripe')
     const { fulfill } = await import('../app/Billing/bundle')
-    return reply(200, await fulfill(inbox, new Stripe(key, { maxNetworkRetries: 2 }), 'live'))
+    return reply(200, await fulfill(inbox, new Stripe(key, { maxNetworkRetries: 2 }), mode))
   }
   catch {
     return reply(503, { error: 'retry' })

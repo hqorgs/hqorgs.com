@@ -23,6 +23,10 @@ async function activate() {
       message.set('This link is invalid or has expired. Run buddy hq:connect again for a new link.')
       return
     }
+    if (response.status === 503 && (await response.clone().json()).error === 'unavailable') {
+      message.set('Live discounts are currently unavailable. Your subscriptions have not changed.')
+      return
+    }
     if (!response.ok)
       throw new Error()
     const result = await response.json()

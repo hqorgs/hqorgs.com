@@ -1,9 +1,11 @@
 @extends('default')
 @section('content')
 <script server>
+import { billingMode } from '../../app/Billing/mode'
 import { fannedProducts as fanned, listedProducts as listed, principles, site, stacksEnvLines as envLines, structuredData } from '../data/site'
 import { minimumApps, months, percentOff, quoteBundle } from '../data/bundle'
 
+const available = billingMode() === 'live'
 const jsonLd = structuredData()
 const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
 </script>
@@ -112,6 +114,9 @@ const bundle = quoteBundle(typeof query !== 'undefined' && query ? query : {})
           <div><dt>Stacks savings</dt><dd>{{ bundle.savings }}</dd></div>
           <div><dt>After discount</dt><dd>{{ bundle.total }}</dd></div>
         </dl>
+        @if(!available)
+          <p role="status"><strong>Estimates only.</strong> Live discount activation is currently unavailable.</p>
+        @endif
         <h3>Connect your Stacks project</h3>
         <p>Run <code>buddy hq:connect bughq</code> in your project, or choose another supported HQ service. Select the bundle checkbox when you approve the connection.</p>
         <p>Confirm the private link in your billing inbox within 15 minutes. One check covers all matching apps with paid monthly invoices. Your estimate never starts a subscription.</p>
