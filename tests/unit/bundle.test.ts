@@ -24,3 +24,9 @@ it('includes offline licences and quotes, without counting free plans or usage',
   expect(quote.total).toBe('$54.40')
   expect(quote.options).toHaveLength(11)
 })
+
+it('includes fixed-price HQ.support Enterprise but excludes negotiated CommsHQ Enterprise', () => {
+  const quote = quoteBundle({ supporthq: 'enterprise', commshq: 'enterprise', statushq: 'pro' })
+  expect(quote.subtotal).toBe('$1008.00')
+  expect(quote.total).toBe('$806.40')
+})

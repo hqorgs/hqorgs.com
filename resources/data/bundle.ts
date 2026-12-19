@@ -19,7 +19,7 @@ export const catalog = [
   app('statushq', 'StatusHQ', { Pro: 900 }),
   app('analyticshq', 'AnalyticsHQ', { Pro: 1900 }),
   app('commshq', 'CommsHQ', { Creator: 2900, Business: 9900 }),
-  app('supporthq', 'HQ.support', { Starter: 4900, Growth: 19900 }),
+  app('supporthq', 'HQ.support', { Starter: 4900, Growth: 19900, Enterprise: 99900 }),
   app('mapshq', 'MapsHQ', { Pro: 2900, Business: 19900 }),
   app('infrahq', 'InfraHQ', { Pro: 2900, Team: 7900, Scale: 24900 }),
   app('storagehq', 'StorageHQ', { Pro: 1900, 'Team Studio': 5900, Scale: 19900 }),
